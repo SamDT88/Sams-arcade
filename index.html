@@ -47,7 +47,7 @@ footer b{color:var(--lime)}
 <header><div class="logo"><svg viewBox="0 0 13 11"><path fill-rule="evenodd" d="M2 0h1v1H2zm8 0h1v1h-1zM3 1h1v1H3zm6 0h1v1H9zM3 2h7v1h2v2h1v4h-2V7h-1v2H3V7H2v2H0V5h1V3h2zm0 2v2h2V4zm5 0v2h2V4zM2 9h1v1h2v1H2zm8 0h1v2H8v-1h2z"/></svg>Sam’s Arcade</div><button id="saved">Favorites</button></header>
 <main><div class="row"><h1>Pick a game<span>.</span></h1><nav aria-label="Game type"><button>All games</button><button>Racing</button><button>Flying</button></nav></div>
 <section></section><p hidden id="empty">No favorites yet. Tap the heart on a game to save it here.</p></main>
-<footer><span>Made by Sam <b>✦</b></span>Free to play in your browser</footer>
+<footer style="flex-wrap:wrap"><span>Made by Sam <b>✦</b></span>Free to play in your browser<p style="flex-basis:100%;max-width:76ch;min-height:0;margin:0;font-size:0.9rem">I shaped each game through my ideas, prompts, and playtesting. ChatGPT Astra 6.3 and Claude Opus 5.5 helped build the games, and I published them for everyone to play for free.</p></footer>
 <script>
 const heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-3 5 7-1 12 6 17-1 27 5 21 12Z"/></svg>';
 const saved=document.querySelector('#saved'),tabs=[...document.querySelectorAll('nav button'),saved];
