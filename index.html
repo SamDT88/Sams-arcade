@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sam’s Arcade · Free 3D browser games</title>
+<style>
+@font-face{font-family:Space;src:url(space.ttf)}*{box-sizing:border-box}
+body{margin:0;background:#100f18;color:#faf9ff;font:16px Space,Arial;--lime:#c0ff56}
+header,main,footer{width:min(1150px,90%);margin:auto}
+header,footer,button,a,nav,.row{display:flex;align-items:center;gap:10px}
+header,footer,.row{justify-content:space-between}
+header{height:85px;border-bottom:1px solid #312e40;font-size:22px;letter-spacing:-1px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:42px;height:36px;fill:var(--lime);stroke:none}
+button,a{border:0;font:inherit;cursor:pointer;color:inherit;background:none;text-decoration:none;justify-content:center;border-radius:12px}
+button{padding:11px 16px;background:#23212f;font-size:15px}
+button:hover{background:#37334b}
+#saved{letter-spacing:0}
+h1{font-size:clamp(40px,6vw,76px);letter-spacing:-.068em;margin:0;line-height:1.1}
+h1 span{color:var(--lime)}
+.row{margin:64px 0 32px}
+nav{gap:4px;background:#1c1a28;border-radius:15px;padding:5px}
+nav button{background:none;color:#c3bfd4}
+[aria-pressed=true],a{background:var(--lime);color:#16151d}
+[aria-pressed=true]:hover,a:hover{background:#d5ff91}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+article{background:#201e2c;border:1px solid #383549;overflow:hidden;border-radius:22px;position:relative;transition:.2s}
+article:hover{transform:translateY(-4px);border-color:#706883}
+figure{margin:0;aspect-ratio:1.43;overflow:hidden;position:relative}
+img{width:100%;height:100%;object-fit:cover;transform:scale(1.25)}
+article:first-child img{transform:scale(1.35);object-position:49%}
+article:last-child img{transform:scale(1.32)}
+article button{position:absolute;top:14px;right:14px;background:#100d21b8;border:1px solid #ffffff42;padding:10px;border-radius:50%;z-index:2}
+article button[aria-pressed=true] svg{fill:currentColor}
+aside{padding:22px}
+small{color:var(--accent);letter-spacing:1.8px;text-transform:uppercase;font-size:13px}
+h2{font-size:clamp(23px,2.3vw,32px);letter-spacing:-1.3px;margin:6px 0 9px}
+p,footer{color:#bbb7cf;font:16px/1.5 Arial;margin:0}
+p{min-height:3em;margin-bottom:22px}
+a{height:49px;font-size:17px}
+a:after{content:'';position:absolute;inset:0}
+a svg{fill:currentColor;stroke:none;width:17px}
+footer{margin:58px auto 0;padding:22px 0;border-top:1px solid #312e40;font-size:14px}
+footer b{color:var(--lime)}
+[hidden]{display:none}
+@media(max-width:950px){section{gap:12px}aside{padding:15px}p{min-height:4.5em}}
+@media(max-width:760px){.row{align-items:start;flex-direction:column;margin:32px 0 20px;gap:20px}section{grid-template-columns:1fr;gap:24px}header{height:72px;font-size:19px}main{max-width:480px}button{padding:10px 12px}aside{padding:20px}p{min-height:0}h2{font-size:28px}footer{margin-top:32px}}
+</style>
+<header><div class="logo"><svg viewBox="0 0 13 11"><path fill-rule="evenodd" d="M2 0h1v1H2zm8 0h1v1h-1zM3 1h1v1H3zm6 0h1v1H9zM3 2h7v1h2v2h1v4h-2V7h-1v2H3V7H2v2H0V5h1V3h2zm0 2v2h2V4zm5 0v2h2V4zM2 9h1v1h2v1H2zm8 0h1v2H8v-1h2z"/></svg>Sam’s Arcade</div><button id="saved">Favorites</button></header>
+<main><div class="row"><h1>Pick a game<span>.</span></h1><nav aria-label="Game type"><button>All games</button><button>Racing</button><button>Flying</button></nav></div>
+<section></section><p hidden id="empty">No favorites yet. Tap the heart on a game to save it here.</p></main>
+<footer><span>Made by Sam <b>✦</b></span>Free to play in your browser</footer>
+<script>
+const heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-3 5 7-1 12 6 17-1 27 5 21 12Z"/></svg>';
+const saved=document.querySelector('#saved'),tabs=[...document.querySelectorAll('nav button'),saved];
+saved.insertAdjacentHTML('afterbegin',heart);
+let filter=0,favorites=[];
+try{favorites=JSON.parse(localStorage.arcadeFavorites)}catch{}
+const games=[
+['turbo-orange','Turbo Orange 3D',1,'Stunt racing','#ffa454','Launch off ramps and race through loops on a giant toy track.'],
+['midnight-rush','Midnight Rush',1,'Traffic racing','#ff82bf','Dodge traffic on neon highways and beat the clock with near misses.'],
+['skybound','Skybound',2,'Open-world flying','#93dbff','Glide between floating islands and collect all 25 sky shards.']
+];
+function update(){
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',filter===i));
+ let shown=0;
+ document.querySelectorAll('article').forEach((card,i)=>{
+ const [slug,name,type]=games[i], liked=favorites.includes(slug);
+ card.hidden=filter===3?!liked:filter!==0&&filter!==type;
+ if(!card.hidden)shown++;
+ card.querySelector('button').setAttribute('aria-pressed',liked)
+ });
+ document.querySelector('#empty').hidden=!!shown
+}
+tabs.forEach((b,i)=>b.onclick=()=>{filter=filter===3&&i===3?0:i;update()});
+for(const [slug,name,type,genre,color,desc] of games){
+ const card=document.createElement('article');
+ card.style.setProperty('--accent',color);
+ card.innerHTML=`<figure><img alt="" src="${slug}/cover.jpg"></figure><button aria-label="Favorite ${name}">${heart}</button><aside><small>${genre}</small><h2>${name}</h2><p>${desc}</p><a href="${slug}/" aria-label="Play ${name}"><svg viewBox="0 0 16 16"><path d="M2 1Q2 0 4 1L15 7Q16 8 15 9L4 15Q2 16 2 15Z"/></svg>Play now</a></aside>`;
+ card.querySelector('button').onclick=()=>{favorites=favorites.includes(slug)?favorites.filter(x=>x!==slug):[...favorites,slug];try{localStorage.arcadeFavorites=JSON.stringify(favorites)}catch{}update()};
+ document.querySelector('section').append(card)
+}
+update()
+</script></html>
