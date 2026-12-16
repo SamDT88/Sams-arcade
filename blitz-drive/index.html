@@ -111,6 +111,8 @@ h1{font:1.8em/1.33 Pixel;color:var(--gold);text-shadow:0 .13em #041531;margin:0 
 @media(orientation:portrait){#rotate{display:grid;z-index:8;background:radial-gradient(#1c52b4,#051431);font-size:3.5vw;line-height:2}#rotate svg{width:24vw;height:24vw;display:block;margin:0 auto 7vw;color:var(--gold)}}
 @media(max-aspect-ratio:3/2){#buttons{--d:68px}#throwHelp{display:none}#drawer{height:19vh}.card{font-size:.8em}#scoreboard{font-size:.82em}}
 @media(max-height:355px){#buttons button{font-size:8px}#buttons{--d:68px}#snap,#audible{min-height:40px}#throwHelp{display:none}}
+#field, #buttons{touch-action:none;-webkit-touch-callout:none}
+  #buttons button *{pointer-events:none}
 </style></head><body>
 <svg style="position:absolute;width:0;height:0"><defs>
 <path id="playIcon" d="M4 2h4v2h3v2h3v2h3v2h4v4h-4v2h-3v2h-3v2H8v2H4z"/>
@@ -175,6 +177,18 @@ h1{font:1.8em/1.33 Pixel;color:var(--gold);text-shadow:0 .13em #041531;margin:0 
 </div>
 <div class="layer" id="modal" hidden><section class="box"><h1 id="caption"></h1><div id="copy"></div><div id="choices"></div></section></div>
 <div class="layer" id="rotate"><div><svg viewBox="0 0 24 24" fill="none"><path d="M2 8H22V20H2Z M17 8V20M6 5V2H15L18 5M15 5H18V2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>ROTATE DEVICE<br>TO LANDSCAPE</div></div>
+<script>
+(() => {
+  // These controls use Pointer Events. Cancel Safari's tap and pinch defaults
+  // without filtering rapid presses, blocking another finger or replaying clicks.
+  function preventGameZoom(event) {
+    if (event.cancelable && event.target.closest?.('#field, #buttons')) event.preventDefault();
+  }
+  for (const type of ['touchstart', 'touchend', 'gesturestart', 'gesturechange', 'dblclick']) {
+    document.addEventListener(type, preventGameZoom, {capture: true, passive: false});
+  }
+})();
+</script>
 <script>/**
  * @license
  * Copyright 2010-2021 Three.js Authors
@@ -820,7 +834,7 @@ function snap(){
  clearControls(true);last=performance.now();phase='live';liveTime=0;completed=false;tagDelay=0;
  // Only remember actual pressure on the previous two CPU pass plays this drive.
  if(pos===1&&call>=2){rushReads.unshift(null);if(rushReads.length>3)rushReads.pop()}
- if(snapTeam===0&&plays[call][1]==='PASS')rollReleases();
+ if(plays[call][1]==='PASS')rollReleases();
  show('ready',false);show('live',true);routes.visible=false;
  if(!pos&&user.i===1&&plays[call][1]==='RUN')user.manual=1;
  select(user);sfx('snap')
@@ -1090,7 +1104,8 @@ function resetDuties(a){
  Object.assign(a,{job:'SET',isBlocking:false,engagement:null,blockDuration:0,blockTime:0,
   spent:new Set(),target:null,lane:a.x,routeEnd:a.route.at(-1),soft:null,releaseWin:false,bite:null,
   knockedAside:null,pressure:null,shedUntil:0,breakLabel:'',effort:null,breakReady:0,exertUntil:0,rushUntil:0,braceUntil:0,
-  sprinting:false,reach:0,stumble:0,jumpCD:0,recovery:0,missedBy:null,cutLane:null,sepX:0,sepP:0,leadTime:0})
+  sprinting:false,reach:0,stumble:0,jumpCD:0,recovery:0,missedBy:null,cutLane:null,sepX:0,sepP:0,leadTime:0,
+  runLane:null,cutReadAt:0})
 }
 function engage(a,b){
  const blockDuration=1.8+.35*(a.star-1);
@@ -1558,15 +1573,42 @@ function pocketDuty(a,dt){
  }
  go(a,sector,pace*.92,dt)
 }
+// HB Dive: follow the moving blocks in the offense's frame of reference.
+// The middle linebacker fits off the left tackle. The outside linebacker
+// stays inside the right guard so a cutback cannot open the whole middle.
+function diveGap(a,dt){
+ const d=DIR[pos],middle=a.i===0;
+ if(a.i===4){
+  // Replace the blitzing middle linebacker from depth on the weak side.
+  const edge=clamp(off()[6].x*d-1.4,-5,-3.6);
+  a.job='FORCE';
+  return go(a,{x:edge*d,p:line+2*d},runRate(a)*1.06,dt)
+ }
+ const landmark=middle?clamp(off()[6].x*d,-3.5,-2.45):clamp(off()[9].x*d,1.25,2.25);
+ // Vary leverage with the defender's existing reaction time. Only shade
+ // toward the actual ball position after the exchange, never raw input.
+ const leverage=(a.delay-.27)*(middle?3:2)+(middle ? .1 : -.3);
+ const shade=exchanged?clamp(carrier.x*d*.08,-.32,.32):0;
+ a.job='FILL GAP';
+ return go(a,{x:(landmark+leverage+shade)*d,p:line+d*1.3},runRate(a),dt)
+}
 function brain(a,dt){
  if(a.s===pos)return offenseDuty(a,dt);
  if(a===chaser)return chaseRunner(a,dt);
  if(flight&&flight.u*flight.t<.16+a.delay*.45&&a.i<7)return pocketDuty(a,dt);
  if(a.delay>liveTime&&!returning&&a.i<7)return move(a,0,0,0,dt);
  if(inPocket()&&call>=2)return pocketDuty(a,dt);
- if(!returning&&!flight&&call<2&&(a.i===0||a.i===5)&&liveTime<1.28&&ahead(carrier)<1&&dist(a,carrier)>3){
-  a.job='FILL GAP';
-  return go(a,{x:(call===0?(a.i===0?.65:3.7):(a.i===0?3:7))*DIR[pos],p:line+DIR[pos]*1.3},runRate(a),dt)
+ if(!returning&&!flight&&call<2&&liveTime<1.4&&ahead(carrier)<1&&dist(a,carrier)>3){
+  const linebacker=a.i===0||a.i===5;
+  const safetyHelp=a.i===4&&coverage===10;
+  if(call===0&&((linebacker&&liveTime<1.28)||safetyHelp))return diveGap(a,dt);
+  if(call===1&&linebacker&&liveTime<1.28){
+   // On Sweep Right the outside backer keeps contain. The middle backer
+   // can break off and pursue once the ball cuts back past the left guard.
+   if(a.i===0&&exchanged&&carrier.x*DIR[pos]< -1.5)return pursue(a,dt);
+   a.job='FILL GAP';
+   return go(a,{x:(a.i===0?3:7)*DIR[pos],p:line+DIR[pos]*1.3},runRate(a),dt)
+  }
  }
  pursue(a,dt)
 }
@@ -1660,15 +1702,14 @@ const handoffTime=()=>call===0?.4:.285;
 const inExchange=a=>phase==='live'&&call<2&&!exchanged&&a.s===snapTeam&&a.i<2;
 const catchPlayer=f=>user.s===snapTeam&&(user.i===0||user.i>=6)?passTarget(f):user;
 function runRate(a){return 5.05+a.star*.54+(a.i===1||a.i===2?.55:0)}
-function canJuke(){
- return phase==='live'&&user===carrier&&!inExchange(user)&&!airborne(user)&&!user.recovery&&!user.jukeCD&&!user.dive&&user.stam>=.12
+function canJuke(a=user){
+ return phase==='live'&&a===carrier&&!inExchange(a)&&!airborne(a)&&!a.recovery&&!a.jukeCD&&!a.dive&&a.stam>=.12
 }
-function juke(side){
- if(!canJuke())return;
- let a=user;
- a.braceUntil=0;a.juke=.32;a.jukeCD=1.35-.085*a.star;a.stam-=.12;
+function juke(side,a=user){
+ if(!canJuke(a))return;
+ a.braceUntil=0;a.juke=.32;a.jukeCD=1.45-.085*a.star;a.stam-=.12;
  const nearestEnemy=chasePlan?.b||nearest(teams[1-a.s],a);
- a.jukeSide=side||Math.sign(moveVector().x)||Math.sign(a.x-nearestEnemy.x)||1;
+ a.jukeSide=side||(a===user&&Math.sign(moveVector().x))||Math.sign(a.x-nearestEnemy.x)||1;
  a.jukeSide*=abs(a.x)>24&&a.x*a.jukeSide>0?-1:1;
  noise(.26,290,1600,.51)
 }
@@ -1806,6 +1847,12 @@ function ballStep(dt){
  if(f.u>=1-1e-9)resolveLanding(f)
 }
 const CPU_RELEASE_TIME=2;
+function previousRush(qb,b){
+ const offset=b.x-qb.x;
+ const lane=abs(offset)<1.3?0:Math.sign(offset);
+ const prior=rushReads[1]?.lane===lane?rushReads[1]:rushReads[2]?.lane===lane?rushReads[2]:null;
+ return {lane,prior}
+}
 // Read the free rusher who's closing fastest. A defender behind a lineman
 // or running across the pocket doesn't force a quick throw.
 function pocketThreat(qb){
@@ -1813,11 +1860,12 @@ function pocketThreat(qb){
  for(const b of def()){
   if(b.isBlocking||b.stun||b.fall)continue;
   const x=qb.x-b.x,p=qb.p-b.p,r=hypot(x,p);
-  if(r>5.5||r<.01)continue;
+  if(r>6||r<.01)continue;
   const vx=b.vx-qb.vx,vp=b.vp-qb.vp,closing=(x*vx+p*vp)/r;
   if(closing<2||abs(x*vp-p*vx)>2.5*hypot(vx,vp))continue;
   const eta=(r-TACKLE_REACH)/closing;
-  if(eta>=soonest||eta>.55)continue;
+  if(eta>=soonest||eta>.60)continue;
+  if((r>5.5||eta>.55)&&!previousRush(qb,b).prior)continue;
   let screened=false;
   for(let i=6;i<=10;i++){
    const a=off()[i],dx=a.x-b.x,dp=a.p-b.p,along=(dx*x+dp*p)/r;
@@ -1851,16 +1899,15 @@ function readPressure(qb){
  if(!rusher)return null;
  // Recognize the lane only after a free rusher actually threatens the pocket.
  // On a repeat, check the short route sooner or step away from the rush.
- const lane=abs(rusher.x-qb.x)<1.3?0:Math.sign(rusher.x-qb.x);
- const prior=rushReads[1]?.lane===lane?rushReads[1]:rushReads[2]?.lane===lane?rushReads[2]:null;
+ const {lane,prior}=previousRush(qb,rusher);
  const outlet=quickOutlet(qb,prior?2.25:3);
  const step=!outlet||prior?.response==='quick';
  const response=step?'slide':prior?'quick':'plant';
  if(!rushReads[0])rushReads[0]={lane,response};
- const delay=prior?(step?.225+.32*qb.delay:.19+.16*qb.delay):
+ const delay=prior?(step?.22+.30*qb.delay:.19+.15*qb.delay):
   (outlet?.16+.335*qb.delay:.25+.435*qb.delay);
  const side=abs(rusher.x)>.2?-Math.sign(rusher.x):(random()<.5?-1:1);
- qb.pressure={rusher,side,outlet,throwAt:liveTime+delay,
+ qb.pressure={rusher,side,outlet,repeat:!!prior,throwAt:liveTime+delay,
   stepAt:step?liveTime+(prior?.04+.12*qb.delay:.09+.3*qb.delay):Infinity};
  return qb.pressure
 }
@@ -1879,6 +1926,12 @@ function cpuDecision(){
   if(pressure){
    rating-=max(0,dist(qb,pt)-12)*.21;
    if(a===pressure.outlet&&space>2&&!laneDefender(pt,0,1))rating+=2
+   // On a familiar blitz, prefer a safe route beyond the sticks on late downs.
+   if(pressure.repeat&&down>=3){
+    const short=(goal-pt.p)*DIR[pos];
+    rating-=min(4,max(0,short-2)*.48);
+    if(short<=0&&space>2.5)rating+=1.4
+   }
   }
   if(!pos&&a===user)rating+=forced?200:4;
   if(rating>best){best=rating;choice=a}
@@ -1911,7 +1964,59 @@ function go(a,target,rate,dt){
  let dx=target.x-a.x,dp=target.p-a.p;
  move(a,dx,dp,min(rate,hypot(dx,dp)*5),dt)
 }
+// Read the line once at the handoff. A dive favors the inside gap unless
+// the guards are squeezed or a linebacker is already filling it.
+function readRunLane(a){
+ const d=DIR[a.s],sweep=call===1;
+ let best=-Infinity,lane=0;
+ for(const offset of (sweep?[6.3,8.5,11]:[-.6,-5,5.8])){
+  const x=d*offset;
+  let score=-abs(offset-(sweep?8.5:-.6))*.45;
+  for(const b of agents){
+   if(b.fall||b.stun||b===a)continue;
+   const lineman=lineBody(b)||b.s===a.s&&b.i===4;
+   if(b.s===a.s&&!lineman)continue;
+   const gap=abs(x-b.x-clamp(b.vx*.34,-1.5,1.5));
+   if(lineman)score-=max(0,1.12-gap)*1.4;
+   if(b.s!==a.s&&!b.isBlocking&&ahead(b)+b.vp*d*.32<4)
+    score-=max(0,3.6-gap)*1.2
+  }
+  if(score>best){lane=x;best=score}
+ }
+ return lane
+}
+function cpuRunner(a,dt){
+ const d=DIR[a.s],run=call<2&&a.i===1;
+ const defenders=teams[1-a.s];
+ let x=0,pace=1.05;
+ if(run&&ahead(a)<.8){
+  if(a.runLane===null)a.runLane=readRunLane(a);
+  // Get outside the tackle before turning upfield on a sweep.
+  x=clamp((a.runLane-a.x)*.67,-3.9,3.9);
+  pace=1.26
+ }
+ let b=null,gap=6;
+ for(const foe of defenders){
+  if(foe.stun||foe.fall||foe.isBlocking||(foe.p-a.p)*d<-.2)continue;
+  const r=dist(a,foe);if(r<gap){gap=r;b=foe}
+ }
+ if(b&&(!run||ahead(a)>=.8))x=(a.x>b.x?1:-1)*(6-gap)*.23;
+ // Recheck threats sparingly. The CPU can make one cut per play.
+ const threat=chasePlan?.runner===a?chasePlan.b:gap<3.4?b:null;
+ if(threat&&liveTime>=a.cutReadAt&&(!run||liveTime>=handoffTime()+.38)&&canJuke(a)){
+  a.cutReadAt=liveTime+1.25;
+  const side=Math.sign(a.x-threat.x)||d;
+  const exit=a.x+side*3;
+  const clear=!defenders.some(f=>f!==threat&&!f.stun&&!f.fall&&hypot(f.x-exit,f.p-a.p-1.5*d)<1.85);
+  if(clear&&abs(exit)<SIDE-.5&&random()<.12+.045*a.star){
+   juke(side,a);a.cutReadAt=Infinity
+  }
+ }
+ if(abs(a.x)>21)x=-Math.sign(a.x)*.62;
+ move(a,x,d,runRate(a)*pace,dt)
+}
 function runner(a,dt){
+ if(a.s===1&&!returning)return cpuRunner(a,dt);
  const speed=runRate(a),sign=DIR[a.s];let x=0;
  if(!completed&&!returning&&a.i===1&&a.route.length){
   if(dist(a,a.route[0])<.82)a.route.shift();
