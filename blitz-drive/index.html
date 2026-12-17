@@ -606,8 +606,18 @@ function pose(a){
  if(a.stumble>0)lean+=1.4*sin(PI*a.stumble/.8);
  if(a.reach>0)dive=.76*sin(PI*a.reach/.58);
  if(a.isBlocking){lean=.55+.045*sin(10*liveTime+i);stride-=.07}
+ // The quarterback keeps his chest downfield while the lead foot opens
+ // sideways and the trail foot gathers underneath the hips.
+ const shuffle=phase==='live'&&boss&&a.pressure?.shuffle ? clamp(a.vx*DIR[a.s]/5,-1,1) : 0;
+ const lateral=abs(shuffle);
+ const pushOff=shuffle ? sin(a.step*1.65) : 0;
+ if(lateral){
+  run*=1-.84*lateral;
+  stride=lerp(stride,.035*abs(pushOff)-.044,lateral);
+  lean*=1-.48*lateral
+ }
  run*=1-max(fall,dive);
- transform(root,null,a.x,-.039+a.air+stride+breath-(waiting&&line?.15:0)+.55*dive+.42*fall,50-a.p,-lean*.46-dive*1.29-fall*1.34,a.angle,a.tilt||0);
+ transform(root,null,a.x,-.039+a.air+stride+breath-(waiting&&line?.15:0)+.55*dive+.42*fall,50-a.p,-lean*.46-dive*1.29-fall*1.34,a.angle,(a.tilt||0)-shuffle*.067);
  k.trunk.setMatrixAt(i,root);
  transform(joint,root,0,2.129,0,lean*.36,phase==='title'&&boss?.28+.12*sin(elapsed):run*.11);
  k.head.setMatrixAt(i,joint);
@@ -617,6 +627,7 @@ function pose(a){
   let sign=2*j-1,n=i*2+j,tuck=boss&&j===1,passing=tuck&&a.i===0&&phase==='live'&&!exchanged&&!returning&&ahead(a)<0;
   let swing=-run*sign*.89,hand=swing+(line&&waiting?.5:0);
   if(tuck)hand=passing?.39:.08;
+  else if(lateral)hand=lerp(hand,.50-.08*pushOff,lateral);
   if(a.isBlocking)hand=1.36+.1*sin(liveTime*10+a.i);
   if(dive&&!tuck)hand=lerp(hand,3.08,min(1,dive*1.35));
   if(a.air>.05&&!boss)hand=2.37;
@@ -632,9 +643,11 @@ function pose(a){
   k.lower[a.skin].setMatrixAt(a.slot+j,child);
   if(tuck)ballHand.set(.743,1.362,-.334).applyMatrix4(root);
   if(j&&a.i===1&&inExchange(a))backHand.set(.743,1.362,-.334).applyMatrix4(root);
-  transform(joint,root,.19*sign,1,0,sign*run*.99+(a.isBlocking?.44:line&&waiting?.58:.16)+a.air*.28,0,sign*(waiting?.195:.09));
+  const open=lateral*(.13+.18*pushOff);
+  const lift=shuffle ? max(0,sign*shuffle*cos(a.step*1.65)) : 0;
+  transform(joint,root,.19*sign,1,0,sign*run*.99+(a.isBlocking?.44:line&&waiting?.58:.16)+a.air*.28+lateral*.1+lift*.16,0,sign*((waiting?.195:.09)+open));
   k.thigh.setMatrixAt(n,joint);
-  transform(child,joint,0,-.45,0,-.28-max(0,-sign*run)*1.06-(a.isBlocking?.41:line&&waiting?.64:0));
+  transform(child,joint,0,-.45,0,-.28-lateral*.14-lift*.31-max(0,-sign*run)*1.06-(a.isBlocking?.41:line&&waiting?.64:0));
   k.shin.setMatrixAt(n,child)
  }
  tmp.position.set(a.x,.028,50-a.p);tmp.rotation.set(-PI/2,0,0);tmp.scale.set(2.2,1.63,1);tmp.updateMatrix();ao.setMatrixAt(11*a.s+i,tmp.matrix)
@@ -906,11 +919,12 @@ function wall(dt){
  // tackles as well as the guards. Shift only shoulders in the runner's path,
  // then resolve every capsule as usual. Other blocks stay paired.
  if(user.rushUntil>liveTime&&user.s!==pos&&!returning&&!user.stun&&!user.dive){
+  const push=mikeRush(user)?3.5:4.8;
   for(const a of agents){
    if(a===user||!lineBody(a)||a===carrier)continue;
    const forward=DIR[user.s]*(a.p-user.p),dx=a.x-user.x;
    if(forward<-.45||forward>2.65||abs(dx)>=1.22)continue;
-   a.x+=(Math.sign(dx)||1)*min(4.8*dt,1.22-abs(dx))
+   a.x+=(Math.sign(dx)||1)*min(push*dt,1.22-abs(dx))
   }
  }
  let pinned=false;
@@ -1107,11 +1121,24 @@ function resetDuties(a){
   sprinting:false,reach:0,stumble:0,jumpCD:0,recovery:0,missedBy:null,cutLane:null,sepX:0,sepP:0,leadTime:0,
   runLane:null,cutReadAt:0})
 }
+// A user-controlled Mike going through the interior against a passing CPU.
+function mikeRush(b){
+ return b===user&&b.i===0&&snapTeam===1&&call>=2&&inPocket()
+}
 function engage(a,b){
  const blockDuration=1.8+.35*(a.star-1);
  const edge=a===user?b.star-a.star:a.star-b.star;
  const pair={a,b,blockDuration,remaining:blockDuration,kind:'block',
   taps:0,needed:clamp(6+edge,5,8),nextTap:0,cost:BREAK_COST};
+ if(mikeRush(b)&&a.i>=6){
+  // A quick set holds the center of the pocket longer. Attacking a shoulder
+  // gives leverage, while a head-on rush lets the blocker square up.
+  const leverage=clamp((abs(a.x-b.x)-.55)*.18,-.08,.14);
+  // Shade toward a blitz that just forced the QB off his spot.
+  const pickup=previousRush(carrier,b).prior ? .055 : 0;
+  pair.minHold=clamp(1.24+pickup+(.27-a.delay)*2.48+.04*(a.star-4)-leverage,.76,1.64);
+  pair.needed=max(6,pair.needed);
+ }
  // Keep the first steps of a blitz when the lineman picks up that same rush.
  const rush=b.effort;
  if(b===user&&rush?.kind==='rush'&&liveTime<rush.expires&&onLine(a)){
@@ -1161,7 +1188,7 @@ function breakTask(){
   if(gap<best){best=gap;opponent=b}
  }
  if(!opponent)return null;
- const needed=defense?clamp(6+opponent.star-u.star,5,8):kind==='route'&&WIDEOUTS.includes(u.i)?5:3;
+ const needed=defense?clamp(6+opponent.star-u.star,mikeRush(u)?6:5,8):kind==='route'&&WIDEOUTS.includes(u.i)?5:3;
  return {kind,opponent,taps:0,needed,nextTap:0,cost:defense?BREAK_COST:.065}
 }
 function winBreak(u,label){
@@ -1190,7 +1217,7 @@ function tapBreak(){
  if(task.taps===task.needed){
   if(task.kind==='block'){
    const age=task.blockDuration-task.remaining;
-   task.remaining=min(task.remaining,max(0,MIN_BRACE-age))
+   task.remaining=min(task.remaining,max(0,(task.minHold??MIN_BRACE)-age))
   }else if(task.kind==='rush'){
    openRushLane(u)
   }else if(task.kind==='route'){
@@ -1352,7 +1379,7 @@ function offenseDuty(a,dt){
  if(a===carrier){
   if(returning||exchanged||ahead(a)>=0)return runner(a,dt);
   if(a.pressure&&liveTime>=a.pressure.stepAt)
-   return go(a,{x:a.pressure.side*1.65,p:line-5*d},pace*.74,dt);
+   return go(a,a.pressure.escape,pace*a.pressure.pace,dt);
   return go(a,{x:0,p:line-5*d},2.5,dt)
  }
  if(flight&&flight.tracker===a)return trackThrow(a,flight,dt);
@@ -1860,12 +1887,13 @@ function pocketThreat(qb){
  for(const b of def()){
   if(b.isBlocking||b.stun||b.fall)continue;
   const x=qb.x-b.x,p=qb.p-b.p,r=hypot(x,p);
-  if(r>6||r<.01)continue;
+  const reach=mikeRush(b) ? 6.55 : 6;
+  if(r>reach||r<.01)continue;
   const vx=b.vx-qb.vx,vp=b.vp-qb.vp,closing=(x*vx+p*vp)/r;
   if(closing<2||abs(x*vp-p*vx)>2.5*hypot(vx,vp))continue;
   const eta=(r-TACKLE_REACH)/closing;
   if(eta>=soonest||eta>.60)continue;
-  if((r>5.5||eta>.55)&&!previousRush(qb,b).prior)continue;
+  if(!mikeRush(b)&&(r>5.5||eta>.55)&&!previousRush(qb,b).prior)continue;
   let screened=false;
   for(let i=6;i<=10;i++){
    const a=off()[i],dx=a.x-b.x,dp=a.p-b.p,along=(dx*x+dp*p)/r;
@@ -1887,11 +1915,59 @@ function quickOutlet(qb,space=3){
  }
  return best
 }
+// Commit to a short escape lane. Check both the path and destination
+// against the pocket walls and the projected path of each free rusher.
+function pocketStep(qb,rusher){
+ const d=DIR[qb.s],depth=-ahead(qb);
+ const cross=rusher.x-qb.x+rusher.vx*.16;
+ const preferred=abs(cross)>.18?-Math.sign(cross):random()<.5?-1:1;
+ let best=-Infinity,escape=null;
+ for(const side of [preferred,-preferred,0]){
+  for(const climb of [1.15,-.38]){
+   if(!side&&climb<0)continue;
+   const x=clamp(qb.x+side*2.75,-3,3);
+   const p=line-d*clamp(depth-(side?climb:1.55),3.25,6.25);
+   let score=side===preferred ? .32 : 0;
+   // Step up against an edge rush, drift back against an inside rush.
+   if((abs(cross)>1.65)===(climb>0))score+=.7;
+   for(const a of agents){
+    if(a===qb||a.fall||a.stun)continue;
+    const free=a.s!==qb.s&&!a.isBlocking;
+    const time=free ? .34 : .12;
+    const dx=a.x+a.vx*time,dp=a.p+a.vp*time;
+    const gap=hypot(dx-x,dp-p);
+    if(free)score+=min(3.4,gap)*(a===rusher?1.8:.6);
+    score-=max(0,(free?2.15:1.46)-gap)*5;
+    if(!free&&hypot(dx-(x+qb.x)*.5,dp-(p+qb.p)*.5)<1.15)score-=6;
+   }
+   if(score>best){best=score;escape={x,p}}
+  }
+ }
+ return escape
+}
+// Once the linebacker is off the throwing shoulder, gather the feet
+// to deliver. Check the next step for traffic before turning upfield.
+function gatherStep(qb,read){
+ if(read.planted||abs(qb.x)<.75||liveTime<min(read.throwAt,CPU_RELEASE_TIME)-.14)return;
+ const side=Math.sign(read.escape.x-qb.x);
+ if(side*(qb.x-read.rusher.x)<.65)return;
+ const x=clamp(qb.x+.58*side,-3,3);
+ const p=line-DIR[qb.s]*max(3.25,-ahead(qb)-.68);
+ for(const a of agents){
+  if(a===qb||a.fall)continue;
+  const space=a.s!==qb.s&&!a.isBlocking?2.2:1.45;
+  if(hypot(a.x+.14*a.vx-x,a.p+.14*a.vp-p)<space)return
+ }
+ read.escape={x,p};read.planted=true
+}
 function readPressure(qb){
  const read=qb.pressure;
  if(read){
   const b=read.rusher;
-  if(!b.isBlocking&&!b.fall&&!b.stun&&dist(qb,b)<6)return read;
+  if(!b.isBlocking&&!b.fall&&!b.stun&&dist(qb,b)<(read.shuffle ? 6.85 : 6)){
+   if(read.shuffle)gatherStep(qb,read);
+   return read
+  }
   qb.pressure=null
  }
  if(liveTime>CPU_RELEASE_TIME-.16)return null;
@@ -1901,14 +1977,33 @@ function readPressure(qb){
  // On a repeat, check the short route sooner or step away from the rush.
  const {lane,prior}=previousRush(qb,rusher);
  const outlet=quickOutlet(qb,prior?2.25:3);
- const step=!outlet||prior?.response==='quick';
- const response=step?'slide':prior?'quick':'plant';
+ const repeat=!!prior,shuffle=mikeRush(rusher);
+ let response,stepAt,throwAt,escape,pace;
+ if(shuffle){
+  // An outside loop is visible sooner than a burst through the middle.
+  // Check the short route on wide or familiar looks, then move off it.
+  const wide=abs(rusher.x-qb.x)>2.7;
+  const quick=outlet&&prior?.response!=='quick'&&(wide||repeat&&qb.delay<.24);
+  response=quick?(repeat?'quick':'plant'):'slide';
+  stepAt=liveTime+.055+.37*qb.delay-(repeat ? .015 : 0)-(wide ? .02 : 0);
+  // Start moving on the earlier read without rushing the throw.
+  const approach=max(0,dist(qb,rusher)-6)/max(4,rusher.speed);
+  throwAt=liveTime+approach+(quick ? .24+.26*qb.delay : .35+.46*qb.delay-(repeat ? .025 : 0));
+  escape=pocketStep(qb,rusher);
+  pace=.96-.61*qb.delay
+ }else{
+  // Preserve the existing release and footwork against the defensive line.
+  const step=!outlet||prior?.response==='quick';
+  response=step?'slide':repeat?'quick':'plant';
+  throwAt=liveTime+(repeat?(step?.22+.30*qb.delay:.19+.15*qb.delay):
+   (outlet?.16+.335*qb.delay:.25+.435*qb.delay));
+  stepAt=step?liveTime+(repeat?.04+.12*qb.delay:.09+.3*qb.delay):Infinity;
+  const side=abs(rusher.x)>.2?-Math.sign(rusher.x):(random()<.5?-1:1);
+  escape={x:side*1.65,p:line-5*DIR[qb.s]};
+  pace=.74
+ }
  if(!rushReads[0])rushReads[0]={lane,response};
- const delay=prior?(step?.22+.30*qb.delay:.19+.15*qb.delay):
-  (outlet?.16+.335*qb.delay:.25+.435*qb.delay);
- const side=abs(rusher.x)>.2?-Math.sign(rusher.x):(random()<.5?-1:1);
- qb.pressure={rusher,side,outlet,repeat:!!prior,throwAt:liveTime+delay,
-  stepAt:step?liveTime+(prior?.04+.12*qb.delay:.09+.3*qb.delay):Infinity};
+ qb.pressure={rusher,outlet,repeat,throwAt,escape,stepAt,pace,shuffle};
  return qb.pressure
 }
 function cpuDecision(){
@@ -1955,7 +2050,7 @@ function move(a,x,p,rate,dt){
  if(a!==carrier){a.x=clamp(a.x,-26.25,26.25);a.p=clamp(a.p,-8.85,108.85)}
  a.speed=hypot(a.vx,a.vp);a.step+=a.speed*dt*1.92;
  let look=a.speed>.22?atan2(-a.vx,a.vp):heading(a.s);
- if(a===carrier&&canThrow()&&a.vp*DIR[a.s]<.2)look=heading(a.s);
+ if(a===carrier&&canThrow()&&(a.pressure||a.vp*DIR[a.s]<.2))look=heading(a.s);
  
  a.angle+=atan2(sin(look-a.angle),cos(look-a.angle))*mix(15,dt);
  a.tilt=lerp(a.tilt,a.juke?-.37*a.jukeSide:0,mix(18,dt))
@@ -2430,7 +2525,8 @@ function markers(){
   }
   show('lockTime',user.isBlocking);
   if(user.isBlocking){
-   let text=(liveTime<user.breakReady?'BLOCK ':'TAP BREAK ')+(ceil(user.engagement.remaining*10)/10).toFixed(1)+'s';
+   const full=user.engagement.taps>=user.engagement.needed;
+   let text=(full?'SHEDDING ':liveTime<user.breakReady?'BLOCK ':'TAP BREAK ')+(ceil(user.engagement.remaining*10)/10).toFixed(1)+'s';
    if($('lockTime').textContent!==text)$('lockTime').textContent=text
   }
   $('dive').disabled=user.isBlocking||inExchange(user);
