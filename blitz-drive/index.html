@@ -700,7 +700,7 @@ function dialog(title,text,buttons){
 }
 function help(back){
  
- dialog('HOW TO PLAY','<div class="tip"><span>SET UP</span><div>You play blue. Choose a position before the snap. It locks during the play.</div><span>MOVE</span><div>Drag on the left or use WASD. Hold Sprint to run faster.</div><span>PASS</span><div>Tap a receiver or drag on the right. Hold for a lob. Red means too far.</div><span>RUN</span><div>On a dive warning, tap Juke or swipe sideways on Sprint. Jump costs 25% stamina and recharges in 1.8s.</div><span>BREAK</span><div>Tap to rush or shed blocks. WR and slot cuts take 5 taps. Other cuts and braces take 3. Each tap costs stamina.</div></div>',
+ dialog('HOW TO PLAY','<div class="tip"><span>SET UP</span><div>You play blue. Choose a position before the snap. It locks during the play.</div><span>MOVE</span><div>Drag on the left or use WASD. Hold Sprint to run faster.</div><span>PASS</span><div>Tap a receiver or drag on the right. Hold for a lob. Red means too far.</div><span>RUN</span><div>On a dive warning, tap Juke or swipe sideways on Sprint. Jump costs 25% stamina and recharges in 1.8s.</div><span>BREAK</span><div>Tap to rush or shed blocks. WR cuts take 4 taps. Slot cuts take 5. Other cuts and braces take 3. Each tap costs stamina.</div></div>',
  [['GOT IT',back],['MORE',()=>instructions(back)]])
 }
 function instructions(back){
@@ -1125,11 +1125,23 @@ function resetDuties(a){
 function mikeRush(b){
  return b===user&&b.i===0&&snapTeam===1&&call>=2&&inPocket()
 }
+// Count the same three MLB taps before and after contact. Keep the
+// lineman's hold time independent of how fast the meter fills.
+function blockTaps(defender,edge){
+ if(defender===user&&!returning){
+  switch(role(defender)){
+   case 'MLB':return 3;
+   case 'DE':return 4;
+   case 'DT':return 5;
+  }
+ }
+ return clamp(6+edge,5,8)
+}
 function engage(a,b){
  const blockDuration=1.8+.35*(a.star-1);
  const edge=a===user?b.star-a.star:a.star-b.star;
  const pair={a,b,blockDuration,remaining:blockDuration,kind:'block',
-  taps:0,needed:clamp(6+edge,5,8),nextTap:0,cost:BREAK_COST};
+  taps:0,needed:blockTaps(b,edge),nextTap:0,cost:BREAK_COST};
  if(mikeRush(b)&&a.i>=6){
   // A quick set holds the center of the pocket longer. Attacking a shoulder
   // gives leverage, while a head-on rush lets the blocker square up.
@@ -1137,7 +1149,6 @@ function engage(a,b){
   // Shade toward a blitz that just forced the QB off his spot.
   const pickup=previousRush(carrier,b).prior ? .055 : 0;
   pair.minHold=clamp(1.24+pickup+(.27-a.delay)*2.48+.04*(a.star-4)-leverage,.76,1.64);
-  pair.needed=max(6,pair.needed);
  }
  // Keep the first steps of a blitz when the lineman picks up that same rush.
  const rush=b.effort;
@@ -1188,7 +1199,7 @@ function breakTask(){
   if(gap<best){best=gap;opponent=b}
  }
  if(!opponent)return null;
- const needed=defense?clamp(6+opponent.star-u.star,mikeRush(u)?6:5,8):kind==='route'&&WIDEOUTS.includes(u.i)?5:3;
+ const needed=defense?blockTaps(u,opponent.star-u.star):kind==='route'&&WIDEOUTS.includes(u.i)?(u.i===5?5:4):3;
  return {kind,opponent,taps:0,needed,nextTap:0,cost:defense?BREAK_COST:.065}
 }
 function winBreak(u,label){
