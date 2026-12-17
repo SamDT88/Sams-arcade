@@ -113,6 +113,82 @@ h1{font:1.8em/1.33 Pixel;color:var(--gold);text-shadow:0 .13em #041531;margin:0 
 @media(max-height:355px){#buttons button{font-size:8px}#buttons{--d:68px}#snap,#audible{min-height:40px}#throwHelp{display:none}}
 #field, #buttons{touch-action:none;-webkit-touch-callout:none}
   #buttons button *{pointer-events:none}
+#mark{width:91%;margin-bottom:4vh}
+#customize{width:88%;font-size:1.06em;margin-top:2.4vh;min-height:34px;height:9.4vh}
+#customize svg{height:1.65em;width:1.65em}
+#clubLabel{color:#fff388;border-left:2px solid #b0daff88;padding-left:1em;margin-left:.35em}
+#credit{margin-top:3vh}
+#locker{background:linear-gradient(180deg,#011438ad,transparent 24%,transparent 69%,#011334ac),linear-gradient(90deg,#02194026 35%,#04133dcf 72%);z-index:3;font-size:clamp(8px,min(1.15vw,2.28vh),25px)}
+#locker button{border-width:2px;border-radius:.43em;padding:.32em .4em .54em;letter-spacing:-.045em}
+#modelView{position:absolute;inset:var(--top) 57% var(--bt) var(--left);display:flex;align-items:center;flex-direction:column;justify-content:space-between}
+#clubTop{display:flex;align-items:center;gap:1.1em;max-width:100%;text-align:left;text-shadow:0 .2em #001532;line-height:1.5}
+#clubTop b{font-weight:400;font-size:1.58em;letter-spacing:-.05em}
+#clubTop small{display:block;color:var(--gold);font-size:.91em}
+#crest svg{width:5em;height:5em;filter:drop-shadow(0 .28em #06173a)}
+#spin{position:relative;width:100%;flex:1;cursor:grab}
+#spin:active{cursor:grabbing}
+#locker #turn{position:absolute;right:0;bottom:7%;height:3.85em;background:#031942da;box-shadow:inset 0 0 0 1px #a2ebff;gap:.46em;color:#c4faff;padding:.45em .8em;font-size:.87em}
+#turn svg{width:1.85em}
+#person{display:grid;width:100%;height:6.6em;grid-template-columns:4.1em 1fr 4.1em;align-items:center;gap:.35em;background:#06183de8;border:2px solid #6197e8;border-radius:.68em;box-shadow:0 .35em #071734;padding:.54em}
+#person button{height:95%;font-size:1.34em}
+#playerLine{color:white;font-size:1.17em;line-height:1.5;letter-spacing:-.04em}
+#playerMeta{color:#adedff;display:flex;align-items:center;justify-content:center;gap:1em;line-height:1.9}
+#playerMeta span{display:flex;color:var(--gold);gap:.13em}
+#playerMeta svg{width:1.18em;height:1.18em}
+#studio{position:absolute;right:var(--right);width:54%;top:var(--top);bottom:var(--bt);background:#081c49;border:3px solid #07122d;border-radius:1.1em;display:grid;grid-template-rows:14% 12% 1fr 17%;padding:0 1.7em;box-shadow:inset 0 0 0 2px #81b5ff,0 .45em #030e2a,0 1.2em 3em #02082955;overflow:hidden}
+#studio header,#studio footer{display:flex;align-items:center;gap:1em}
+#studio header b{margin-right:auto;color:white;font-size:1.52em;font-weight:400;text-shadow:0 .18em #030d2e}
+#studio #undoKit,#studio #closeStudio{height:72%;background:#102b62;box-shadow:inset 0 0 0 1px #4877bd;padding:.5em .82em;color:#c1e6ff}
+#studio #closeStudio{aspect-ratio:1;padding:.4em}
+#studioTabs,#switchTeam,#parts,#styles,#badgeRow,.confirmRow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.65em}
+#studioTabs{align-items:stretch;padding-bottom:.38em}
+#studioTabs button,#panels button{border:2px solid #426cb0;color:#bfddff;background:#18366d;box-shadow:0 .22em #040e29;min-width:0}
+#studioTabs button[aria-pressed=true],#panels button[aria-pressed=true]{color:white;border-color:#94f5ff;box-shadow:0 .22em #020a2d,inset 0 -.3em #154be5;background:#2264ff}
+#studioTabs button[aria-pressed=true]{border-color:#ffffbf;background:var(--gold);color:#091b40;text-shadow:none;box-shadow:0 .28em #b36404}
+#panels{min-height:0;padding:1.6em 0 1.3em}
+.pane{height:100%;display:grid;gap:1.22em;text-align:left}
+#teamPane{grid-template-rows:24% 1fr 1.1fr}
+#switchTeam button{gap:.6em}
+#switchTeam #admin{color:#ffdf63}
+#lockMark{font-size:1.24em;background:#0da465;border:2px solid #65ffad;border-radius:.33em;color:white;text-shadow:0 .12em #064;font-weight:normal;display:grid;place-items:center;width:1.65em;aspect-ratio:1}
+#lockMark svg{width:1.2em}
+.editRow{display:grid;grid-template-columns:1fr 26%;gap:1.4em}
+.pane label,.eyebrow{font-size:.93em;text-transform:uppercase;color:#a3caff}
+.pane label,.badgeBox,.cuts,.positionBox{display:flex;flex-direction:column;gap:.6em;min-height:0;min-width:0}
+#locker input{display:block;flex:1;background:#041338;border:2px solid #3868a7;border-radius:.36em;color:#fff;font:inherit;font-size:1.25em;text-transform:uppercase;touch-action:manipulation;user-select:text;-webkit-user-select:text;width:100%;padding:.2em .75em;text-overflow:ellipsis;outline:none;min-width:0}
+#locker input:focus{border-color:#7ff4ff}
+#badgeRow,#styles,#lineup{flex:1}
+#badgeRow svg{height:3.62em;width:3.62em;max-height:10vh}
+#studio footer{border-top:2px solid #294670;justify-content:space-between}
+#saveHint{color:#c5ddff;font:600 1.37em/1.1 Arial,sans-serif;text-align:left}
+#applyClub{font-size:1.13em;height:68%;min-width:45%}
+#kitPane{grid-template-rows:23% 1fr 29%;gap:1.4em}
+#parts{gap:.41em}
+#parts button{flex-direction:column;gap:.54em;font-size:.86em}
+#parts i{width:75%;height:.64em;border-radius:.18em;box-shadow:0 0 0 1px #04215c}
+#swatches{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:1fr 1fr;gap:.78em}
+#swatches button{position:relative;border:2px solid #ffffff4d;box-shadow:0 .23em #030d2a,inset 0 -.35em #09163622}
+#swatches button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 .26em #ffdb24,0 0 0 .44em #030f25}
+#swatches svg{width:1.7em;height:1.7em}
+#styles button{font-size:.88em;gap:.75em}
+#styles i{display:block;width:1.42em;height:1.62em;background:linear-gradient(90deg,#b8ebff 22%,transparent 22% 38%,#b8ebff 38% 62%,transparent 62% 78%,#b8ebff 78%);transform:skewX(-17deg)}
+#styles button:nth-child(2) i{background:linear-gradient(90deg,#b8ebff 36%,transparent 36% 64%,#b8ebff 64%)}
+#styles button:last-child i{background:#b8ebff}
+#playerPane{grid-template-rows:30% 1fr}
+#roleHint{float:right;color:var(--gold)}
+#lineup{display:grid;grid-template-columns:repeat(6,1fr);gap:.6em}
+#lineup button{flex-direction:column;gap:.34em;font-size:.92em}
+#lineup small{font-size:.75em;color:#ffeb85}
+#clubCover{position:absolute;inset:0;display:grid;place-items:center;background:#06102dc9}
+.alertBox{width:min(47em,83vw);padding:2.1em;border:3px solid #86d8ff;border-radius:.9em;background:#0c2250;box-shadow:0 0 0 4px #071438,0 .9em #061331}
+.alertBox h2{font-weight:400;color:var(--gold);font-size:1.5em;margin:0}
+.alertBox p{font:600 1.6em/1.4 Arial,sans-serif}
+#locker #adminCode{margin:auto;width:10em;text-align:center;letter-spacing:.45em;padding:.65em;font-size:max(16px,1.6em)}
+#clubWarning{color:#ff999e;min-height:2.7em;padding:.6em 0}
+.confirmRow button{height:4.6em}
+#clubToast{position:absolute;right:var(--right);bottom:var(--bt);padding:1.2em;background:#061635ef;color:var(--gold);border-radius:.6em}
+@media(max-width:680px),(max-height:345px){#studio{padding:0 1.1em}#locker{font-size:clamp(6px,1.32vw,8px)}#studioTabs button,#parts button,#styles button{font-size:.83em}#swatches{gap:.6em}#person{grid-template-columns:3.7em 1fr 3.7em}#playerLine{font-size:1em}#crest svg{width:4.3em;height:4.3em}#saveHint{font-size:1.27em}#mark{width:82%}}
+
 </style></head><body>
 <svg style="position:absolute;width:0;height:0"><defs>
 <path id="playIcon" d="M4 2h4v2h3v2h3v2h3v2h4v4h-4v2h-3v2h-3v2H8v2H4z"/>
@@ -149,12 +225,13 @@ h1{font:1.8em/1.33 Pixel;color:var(--gold);text-shadow:0 .13em #041531;margin:0 
    </g>
   </svg>
   <div id="startRow"><button id="start" class="gold"><svg viewBox="0 0 24 24"><use href="#playIcon"/></svg>PLAY GAME</button><button id="how" aria-label="How to play">?</button></div>
+  <button id="customize"><svg viewBox="0 0 24 24"><path d="M7 2H4v2H2v2H0v6h5v10h14V12h5V6h-2V4h-2V2h-4v2h-2v2h-4V4H8V2z"/><path fill="#1749ac" d="M9 9h6v3h-1v2h-1v4h-3v-5h2v-2H9z"/></svg>MY TEAM <span id="clubLabel"></span></button>
   <div id="credit">MADE BY <b>SAM</b></div>
  </div>
  <div id="options"><button class="square" id="sound" aria-label="Toggle sound"><svg viewBox="0 0 24 24"><use id="soundUse" href="#audioIcon"/></svg></button><button class="square" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><use href="#expand"/></svg></button></div>
 </div>
 <div class="layer" id="hud" hidden>
- <div id="scoreboard"><div class="team ball" id="homeTeam"><i></i>HOME <b id="homeScore">0</b></div><div class="team away" id="awayTeam"><i></i>AWAY <b id="awayScore">0</b></div><span id="quarter"></span><span id="time"></span><span id="yards"></span><span id="spot"></span><span id="calls"></span><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg></button></div>
+ <div id="scoreboard"><div class="team ball" id="homeTeam"><i></i><span id="homeCode">HOME</span> <b id="homeScore">0</b></div><div class="team away" id="awayTeam"><i></i>AWAY <b id="awayScore">0</b></div><span id="quarter"></span><span id="time"></span><span id="yards"></span><span id="spot"></span><span id="calls"></span><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg></button></div>
  <div id="ready"><div id="pills"></div><div id="phase"></div><div id="drawer">
  <button class="card"><canvas width="384" height="128"></canvas><span></span></button>
  <button class="card"><canvas width="384" height="128"></canvas><span></span></button>
@@ -175,6 +252,42 @@ h1{font:1.8em/1.33 Pixel;color:var(--gold);text-shadow:0 .13em #041531;margin:0 
  </div>
  <div id="outcome" hidden></div><div id="notice" hidden></div>
 </div>
+<div class="layer" id="locker" hidden>
+ <div id="modelView">
+  <div id="clubTop"><span id="crest"></span><div><b id="clubName"></b><small id="clubType"></small></div></div>
+  <div id="spin" aria-label="Drag to turn player"><button id="turn" aria-label="Turn player around"><svg viewBox="0 0 32 24"><path d="M1 10Q4 4 14 4V1L22 6 14 11V8Q5 8 4 12L1 14ZM31 14Q28 20 18 20V23L10 18 18 13V16Q27 16 28 12L31 10Z"/></svg>TURN</button></div>
+  <div id="person"><button id="prevAthlete" aria-label="Previous player">&lt;</button><div><div id="playerLine"></div><div id="playerMeta"></div></div><button id="nextAthlete" aria-label="Next player">&gt;</button></div>
+ </div>
+ <section id="studio" aria-label="Edit team">
+  <header><b>MY TEAM</b><button id="undoKit">Reset</button><button id="closeStudio" aria-label="Cancel changes"><svg viewBox="0 0 20 20"><path d="M2 5L5 2L10 7L15 2L18 5L13 10L18 15L15 18L10 13L5 18L2 15L7 10Z"/></svg></button></header>
+  <nav id="studioTabs"><button>Team</button><button>Uniform</button><button>Players</button></nav>
+  <div id="panels">
+   <div id="teamPane" class="pane">
+    <div id="switchTeam"><button id="standard">My club</button><button id="admin"><span id="lockMark">+</span>Admin</button></div>
+    <div class="editRow"><label>Team name<input id="teamInput" maxlength="12" autocomplete="off" spellcheck="false"></label><label>Team code<input id="tagInput" maxlength="3" autocomplete="off" spellcheck="false"></label></div>
+    <div class="badgeBox"><div class="eyebrow">Emblem</div><div id="badgeRow"></div></div>
+   </div>
+   <div id="kitPane" class="pane" hidden>
+    <div id="parts"></div>
+    <div id="swatches"></div>
+    <div class="cuts"><div class="eyebrow">Stripe style</div><div id="styles"></div></div>
+   </div>
+   <div id="playerPane" class="pane" hidden>
+    <div class="editRow"><label>Jersey name<input id="playerInput" maxlength="10" autocomplete="off" spellcheck="false"></label><label>Number<input id="numInput" maxlength="2" inputmode="numeric" autocomplete="off"></label></div>
+    <div class="positionBox"><div class="eyebrow">Lineup <span id="roleHint"></span></div><div id="lineup"></div></div>
+   </div>
+  </div>
+  <footer><span id="saveHint" role="status">Stored on this device</span><button class="gold" id="applyClub">Save team</button></footer>
+ </section>
+ <div id="clubCover" hidden><div class="alertBox">
+  <h2 id="clubPrompt"></h2><p id="clubMsg"></p>
+  <input hidden id="adminCode" inputmode="numeric" autocomplete="one-time-code" maxlength="4" type="text" aria-label="Admin code" placeholder="0000">
+  <div id="clubWarning" role="status"></div>
+  <div class="confirmRow"><button id="cancelClub">Cancel</button><button class="gold" id="yesClub"></button></div>
+ </div></div>
+</div>
+<div id="clubToast" hidden role="status"></div>
+
 <div class="layer" id="modal" hidden><section class="box"><h1 id="caption"></h1><div id="copy"></div><div id="choices"></div></section></div>
 <div class="layer" id="rotate"><div><svg viewBox="0 0 24 24" fill="none"><path d="M2 8H22V20H2Z M17 8V20M6 5V2H15L18 5M15 5H18V2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>ROTATE DEVICE<br>TO LANDSCAPE</div></div>
 <script>
@@ -262,6 +375,59 @@ function sfx(id){
  if(id==='blip')tone(482,816,.1,.11,0,'square')
 }
 
+// Two locally saved teams. Each player fills one position on each side of the ball.
+const STORE_KEY='blitzDrive.teams.1';
+const marks=[
+ ['Bolt',[[-4,-42],[29,-42],[7,-9],[32,-9],[-25,45],[-9,8],[-33,8]]],
+ ['Star',[[0,-45],[13,-16],[45,-13],[21,9],[28,41],[0,25],[-28,41],[-21,9],[-45,-13],[-13,-16]]],
+ ['Wing',[[-46,-34],[46,-34],[33,-17],[-19,-17],[-12,-9],[28,-9],[14,8],[-4,8],[4,16],[11,16],[0,37]]],
+ ['Peak',[[-46,28],[-6,-38],[10,-12],[19,-26],[48,28],[15,28],[-6,-6],[-15,10],[0,10],[11,28]]],
+ ['Crown',[[-43,-28],[-17,-8],[0,-37],[17,-8],[43,-28],[33,18],[-33,18]]]
+];
+const uniformsBase=['#144dda','#1356ed','#f1f4ff','#ffbe00'];
+const baseNames=['WEST','RUSH','KING','FOX','BANKS','RICE','RAY','BECK','STONE','DEAN','COLE'];
+const baseNos=[7,22,11,18,87,14,72,64,55,68,79],baseStars=[5,4,5,4,3,3,4,3,4,3,4];
+function freshClub(admin){
+ return {name:admin?'ADMIN':'BOLTS',tag:admin?'ADM':'BOL',badge:admin?4:0,
+  colors:admin?['#131a30','#131a30','#131a30','#ffc331']:[...uniformsBase],
+  style:admin?1:0,names:[...baseNames],numbers:[...baseNos]}
+}
+const copyClub=data=>JSON.parse(JSON.stringify(data));
+function cleanLabel(v,n){return String(v||'').toUpperCase().replace(/[^A-Z0-9 -]/g,'').trim().slice(0,n)}
+function cleanClub(v,admin){
+ let a=freshClub(admin);
+ if(!v)return a;
+ a.name=cleanLabel(v.name,12)||a.name;a.tag=cleanLabel(v.tag,3).replace(/[^A-Z0-9]/g,'')||a.tag;
+ if(marks[v.badge]&&Number.isInteger(v.badge))a.badge=v.badge;
+ if([0,1,2].includes(v.style))a.style=v.style;
+ a.names=a.names.map((n,i)=>cleanLabel(v.names?.[i],10)||n);
+ if(v.numbers?.length===11&&Array.isArray(v.numbers)&&new Set(v.numbers).size===11&&v.numbers.every(n=>Number.isInteger(n)&&n>=0&&n<=99))a.numbers=[...v.numbers];
+ a.colors=a.colors.map((c,i)=>/^#[a-f0-9]{6}$/i.test(v.colors?.[i])?v.colors[i]:c);
+ return a
+}
+function readClubs(){
+ let data;
+ try{data=JSON.parse(localStorage.getItem(STORE_KEY))}catch{}
+ return {active:data?.unlocked&&data.active===1?1:0,unlocked:!!data?.unlocked,clubs:[cleanClub(data?.clubs?.[0],false),cleanClub(data?.clubs?.[1],true)]}
+}
+let savedClubs=readClubs(),activeClub=savedClubs.clubs[savedClubs.active];
+const normalAway={...TEAM[1]},asHex=c=>parseInt(c.slice(1),16);
+function inkFor(color){
+ const [r,g,b]=[16,8,0].map(shift=>(asHex(color)>>shift)&255);
+ return r*.299+g*.587+b*.114>157?'#081936':'#ffffff'
+}
+function setLook(a){
+ const [hat,shirt,pants,trim]=a.colors;
+ const shade=new T.Color(shirt).multiplyScalar(.59);
+ Object.assign(TEAM[0],{name:a.name,city:a.tag,color:asHex(shirt),trim:asHex(trim),ink:shirt,shade:shade.getHex(),hat:asHex(hat),pants:asHex(pants),style:a.style,badge:a.badge});
+ // The visitors wear a light jersey when the home shirt is red.
+ const rgb=new T.Color(shirt);
+ const light=rgb.r>.42&&rgb.r>rgb.g*1.55&&rgb.b<.6;
+ Object.assign(TEAM[1],normalAway,light?{color:0xf7faff,shade:0xbf203b,trim:0xec243e}:{});
+ TEAM[1].alternate=light
+}
+setLook(activeClub);
+
 // WorldBuilder
 const surface=$('field'),renderer=new T.WebGLRenderer({canvas:surface,antialias:true,powerPreference:'high-performance'}),
  scene=new T.Scene(),camera=new T.PerspectiveCamera(53,1,.12,350);
@@ -315,10 +481,11 @@ function canvasTex(width,height,paint){
 }
 function logo(c,x,y,s,side){
  c.save();c.translate(x,y);c.scale(s,s);
- const path=side?'M-49 -28 L18 -19 L46 0 L23 -1 L-4 30 L5 9 L-21 5 L-34 -7 L-9 -6 Z':'M-4 -42 L29 -42 L7 -9 L32 -9 L-25 45 L-9 8 L-33 8 Z';
+ const pts=marks[TEAM[0].badge][1];
+ const path=side?'M-49 -28 L18 -19 L46 0 L23 -1 L-4 30 L5 9 L-21 5 L-34 -7 L-9 -6 Z':'M'+pts.map(pair=>pair.join(' ')).join(' L')+'Z'+(TEAM[0].badge===4?'M-33 28 H33 V37 H-33 Z':'');
  const mark=new Path2D(path);
  c.lineJoin='miter';c.strokeStyle='#ffffff';c.lineWidth=10;c.stroke(mark);
- c.lineWidth=5;c.strokeStyle='#092060';c.stroke(mark);c.fillStyle=side?'#ff4a32':'#ffca11';c.fill(mark);c.restore()
+ c.lineWidth=5;c.strokeStyle='#092060';c.stroke(mark);c.fillStyle=side?'#ff4a32':activeClub.colors[3];c.fill(mark);c.restore()
 }
 function turf(c,W,H){
  c.fillStyle='#1c874b';c.fillRect(0,0,W,H);
@@ -330,7 +497,7 @@ function turf(c,W,H){
  for(let s of DIR){
   c.save();c.rotate(s===1?0:PI);
   rect(-SIDE,-60,53.3,10,TEAM[s===1?0:1].ink);
-  c.fillStyle='#fff';c.font='1000 8px DejaVu Sans, sans-serif';c.scale(1.37,1);c.fillText(TEAM[s===1?0:1].name.split('').join(' '),0,-54.45,34);c.restore();
+  c.fillStyle=inkFor(TEAM[s===1?0:1].ink);c.font='1000 8px DejaVu Sans, sans-serif';c.scale(1.37,1);const word=TEAM[s===1?0:1].name;c.fillText(word.length>7?word:word.split('').join(' '),0,-54.45,34);c.restore();
   for(let i=-49;i<50;i++){
    if(i%5)for(let x of [3.1,25.7])rect(x*s-.33,i-.055,.66,.11);
    if(!(i%10)){
@@ -340,27 +507,29 @@ function turf(c,W,H){
   }
  }
  for(let i=-50;i<=50;i+=5)rect(-SIDE,i-.085,53.3,.17,'#f8ffe9');
- c.fillStyle='#164bc1';c.beginPath();c.arc(0,0,5.95,0,TAU);c.fill();c.strokeStyle='#fff';c.lineWidth=.31;c.stroke();logo(c,0,0,.11,0);
+ c.fillStyle=TEAM[0].ink;c.beginPath();c.arc(0,0,5.95,0,TAU);c.fill();c.strokeStyle='#fff';c.lineWidth=.31;c.stroke();logo(c,0,0,.11,0);
  c.resetTransform();
  let img=c.getImageData(0,0,W,H),b=img.data;
  for(let i=0;i<b.length;i+=4){let n=(random()-.5)*21;b[i]+=n;b[i+1]+=n;b[i+2]+=n}
  c.putImageData(img,0,0)
 }
+const kitGraphics=[];
 function banner(x,y,z,width,height,angle,side,kind){
- const map=canvasTex(1024,240,(c,W,H)=>{
+ const drawBanner=(c,W,H)=>{
   let color=TEAM[side].ink;c.fillStyle=kind===1?'#091c48':color;c.fillRect(0,0,W,H);
   c.fillStyle='#ffffff14';for(let i=-200;i<W;i+=100){c.beginPath();c.moveTo(i,H);c.lineTo(i+120,0);c.lineTo(i+170,0);c.lineTo(i+50,H);c.fill()}
-  c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.font='italic 900 123px DejaVu Sans, sans-serif';
+  c.fillStyle=kind===1?'#fff':inkFor(color);c.textAlign='center';c.textBaseline='middle';c.font='italic 900 123px DejaVu Sans, sans-serif';
   c.fillText(kind===1?'BLITZ DRIVE':'GO '+TEAM[side].name+'!',512,128,610);
   logo(c,115,120,1.72,side);logo(c,909,120,1.72,side);
-  c.fillStyle=side?'#ff7366':'#ffcd15';c.fillRect(0,0,W,10);c.fillRect(0,H-10,W,10)
- });
+  c.fillStyle=side?'#ff7366':activeClub.colors[3];c.fillRect(0,0,W,10);c.fillRect(0,H-10,W,10)
+ };
+ const map=canvasTex(1024,240,drawBanner);if(!side)kitGraphics.push([map,drawBanner]);
  let sign=mesh(scene,new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({map}),x,y,z);sign.rotation.y=angle
 }
 const posts=[];
 function buildWorld(){
  const field=mesh(scene,new T.PlaneGeometry(56,123),new T.MeshLambertMaterial({map:canvasTex(2048,4096,turf),color:0xb7b7b7}),0,0,0);
- field.rotation.x=-PI/2;field.receiveShadow=true;
+ kitGraphics.push([field.material.map,turf]);field.rotation.x=-PI/2;field.receiveShadow=true;
  let b=batch(),glow=batch(),{box,tube,orb}=b;
  box(0x227b4a,0,-.17,0,78,.3,149);
  for(let i=0;i<56;i++){
@@ -484,7 +653,8 @@ function prism(top,bot){
  for(let i=0;i<a.count;i++)a.setX(i,a.getX(i)*(a.getY(i)>0?top:bot));return g
 }
 function uniforms(s){
- let {color:c,shade:dim,trim:t}=TEAM[s],hat=s?0xf7f8ff:0x144dda,accent=s?c:YELLOW,ink=s?0xef2343:NAVY;
+ let {color:c,shade:dim,trim:t}=TEAM[s],hat=s?0xf7f8ff:TEAM[0].hat,accent=s?0xec243e:t,ink=s?0xef2343:NAVY;
+ const style=s?0:TEAM[0].style;
  const trunk=piece(({box,part})=>{
   part(prism(.93,.61),c,0,1.44,0,1,.76,.527);
   box(dim,0,1.098,0,.65,.12,.52);
@@ -496,7 +666,9 @@ function uniforms(s){
   box(NAVY,0,1.887,0,.38,.24,.39);
   for(let d of DIR){
    box(c,d*.414,1.77,0,.39,.244,.656,0,0,-d*.145);
+   if(style===2)continue;
    box(t,d*.488,1.872,0,.082,.042,.663,0,0,-d*.145);
+   if(style===1)box(t,d*.34,1.898,0,.084,.033,.64,0,0,-d*.145);
    box(WHITE,d*.413,1.889,0,.045,.027,.664,0,0,-d*.145)
   }
  });
@@ -521,21 +693,23 @@ function uniforms(s){
    box(ink,d*.108,.114,.46,.041,.057,.024);
    // Team insignia
    if(!s){
-    box(YELLOW,d*.442,.156,.044,.02,.073,.209,-.97);
-    box(YELLOW,d*.45,.105,0,.02,.061,.186,.16);
-    box(YELLOW,d*.45,.041,-.046,.02,.062,.198,-.89)
-   }else for(let i=0;i<3;i++)box(c,d*.444,.155-.067*i,.02,.022,.048,.27-i*.056,-.28)
+    const shape=new T.Shape(marks[TEAM[0].badge][1].map(([x,y])=>new T.Vector2(x,-y)));
+    const icon=new T.ShapeGeometry(shape);
+    part(icon,t,d*.456,.107,.027,.0036,.0036,1,0,d*PI/2);
+    icon.dispose();
+    if(TEAM[0].badge===4)box(t,d*.458,-.009,.027,.009,.032,.226)
+   }else for(let i=0;i<3;i++)box(0xec243e,d*.444,.155-.067*i,.02,.022,.048,.27-i*.056,-.28)
   }
   for(let y of [-.12,-.26])box(0xd7e7ff,0,y,-.581,.611,.036,.039);
   box(0xd7e7ff,0,-.197,-.585,.031,.151,.032);
-  for(let i=0;i<13;i++){
+  if(style!==2)for(let i=0;i<13;i++){
    let a=-1.47+i*.266;
-   for(let d of [-1,0,1])box(d? (s?NAVY:WHITE):accent,d*.094,.075+cos(a)*(d?.452:.46),sin(a)*(d?.484:.494),d?.033:.122,.02,.142,a)
+   for(let d of [-1,0,1])box(d? (s?NAVY:style===1?accent:WHITE):style===1?hat:accent,d*(style===1?.065:.094),.075+cos(a)*(d?.452:.46),sin(a)*(d?.484:.494),d?(style===1?.071:.033):style===1?.052:.122,.02,.142,a)
   }
  });
  const upper=piece(({box,part})=>{
   part(prism(.363,.29),c,0,-.118,0,1,.342,.511);
-  box(WHITE,0,-.225,0,.334,.053,.519);box(t,0,-.295,0,.328,.073,.517);
+  if(style!==2){box(style===1?t:WHITE,0,-.225,0,.334,.053,.519);box(t,0,-.295,0,.328,.073,.517)}
   box(dim,0,-.356,0,.292,.055,.447)
  },22);
  const lower=skins.map(tone=>piece(({box,part})=>{
@@ -547,8 +721,8 @@ function uniforms(s){
  },22));
  lower.forEach(o=>o.count=0);
  const thigh=piece(({part,box})=>{
-  part(prism(.345,.269),0xf1f4ff,0,-.2,0,1,.448,.422);
-  for(let d of DIR){
+  part(prism(.345,.269),s?0xf1f4ff:TEAM[0].pants,0,-.2,0,1,.448,.422);
+  if(style!==2)for(let d of DIR){
    box(c,.157*d,-.203,0,.022,.42,.125,0,0,-.086*d);
    box(t,.16*d,-.203,.069,.021,.42,.044,0,0,-.086*d)
   }
@@ -564,19 +738,21 @@ function uniforms(s){
  return {head,trunk,upper,lower,thigh,shin}
 }
 const kits=[uniforms(0),uniforms(1)];
-function jersey(n,name){
- let map=canvasTex(256,256,(ctx,W,H)=>{
-  ctx.fillStyle='white';ctx.textAlign='center';
+function printNumber(ctx,n,name,ink){
+  ctx.clearRect(0,0,256,256);
+  ctx.fillStyle=ink;ctx.textAlign='center';
   ctx.font='bold 40px DejaVu Sans';ctx.fillText(name,128,42,248);
-  ctx.font='900 233px DejaVu Sans';ctx.lineWidth=10;ctx.strokeStyle='#142659';ctx.strokeText(n,128,238,238);ctx.fillText(n,128,238,238)
- });
+  ctx.font='900 233px DejaVu Sans';ctx.lineWidth=10;ctx.strokeStyle=ink==='#ffffff'?'#142659':'white';ctx.strokeText(n,128,238,238);ctx.fillText(n,128,238,238)
+}
+function jersey(n,name,ink){
+ let map=canvasTex(256,256,ctx=>printNumber(ctx,n,name,ink));
  let o=mesh(scene,new T.PlaneGeometry(.555,.568),new T.MeshBasicMaterial({map,alphaTest:.43}));
  return o
 }
 for(let s of [0,1])for(let i=0;i<11;i++){
- let num=[[7,22,11,18,87,14,72,64,55,68,79],[4,24,81,10,89,17,76,65,53,62,77]][s][i];
- const star=[[5,4,5,4,3,3,4,3,4,3,4],[4,4,4,3,4,3,3,4,3,3,4]][s][i];
- let a={s,i,num,star,x:0,p:0,stam:1,angle:s?PI:0,step:i,jersey:jersey(num,['WEST','RUSH','KING','FOX','BANKS','RICE','RAY','BECK','STONE','DEAN','COLE'][i]),skin:(3*i+s)%4};
+ const num=s?[4,24,81,10,89,17,76,65,53,62,77][i]:activeClub.numbers[i];
+ const star=s?[4,4,4,3,4,3,3,4,3,3,4][i]:savedClubs.active?5:baseStars[i];
+ let a={s,i,num,star,x:0,p:0,stam:1,angle:s?PI:0,step:i,jersey:jersey(num,s?baseNames[i]:activeClub.names[i],s?(TEAM[1].alternate?'#af1531':'#ffffff'):inkFor(activeClub.colors[1])),skin:(3*i+s)%4};
  const arm=kits[s].lower[a.skin];a.slot=arm.count;arm.count+=2;
  agents.push(a)
 }
@@ -700,7 +876,7 @@ function dialog(title,text,buttons){
 }
 function help(back){
  
- dialog('HOW TO PLAY','<div class="tip"><span>SET UP</span><div>You play blue. Choose a position before the snap. It locks during the play.</div><span>MOVE</span><div>Drag on the left or use WASD. Hold Sprint to run faster.</div><span>PASS</span><div>Tap a receiver or drag on the right. Hold for a lob. Red means too far.</div><span>RUN</span><div>On a dive warning, tap Juke or swipe sideways on Sprint. Jump costs 25% stamina and recharges in 1.8s.</div><span>BREAK</span><div>Tap to rush or shed blocks. WR and slot cuts take 5 taps. Other cuts and braces take 3. Each tap costs stamina.</div></div>',
+ dialog('HOW TO PLAY','<div class="tip"><span>SET UP</span><div>You play as '+TEAM[0].name+'. Choose a position before the snap. It locks during the play.</div><span>MOVE</span><div>Drag on the left or use WASD. Hold Sprint to run faster.</div><span>PASS</span><div>Tap a receiver or drag on the right. Hold for a lob. Red means too far.</div><span>RUN</span><div>On a dive warning, tap Juke or swipe sideways on Sprint. Jump costs 25% stamina and recharges in 1.8s.</div><span>BREAK</span><div>Tap to rush or shed blocks. WR and slot cuts take 5 taps. Other cuts and braces take 3. Each tap costs stamina.</div></div>',
  [['GOT IT',back],['MORE',()=>instructions(back)]])
 }
 function instructions(back){
@@ -708,7 +884,7 @@ function instructions(back){
 }
 function pauseGame(){
  if(paused||phase==='title'||phase==='final')return;
- dialog('TIME OUT','Q'+quarter+' &nbsp; '+$('time').textContent+'<br>HOME '+scores[0]+' &nbsp; - &nbsp; '+scores[1]+' AWAY',
+ dialog('TIME OUT','Q'+quarter+' &nbsp; '+$('time').textContent+'<br>'+TEAM[0].name+' '+scores[0]+' &nbsp; - &nbsp; '+scores[1]+' AWAY',
  [['RESUME',()=>{}],['HELP',()=>help(pauseGame)],['SOUND '+(muted?'OFF':'ON'),()=>{toggleSound();pauseGame()}],['EXIT',()=>dialog('LEAVE GAME?','Your current game will end.',[['STAY',()=>{}],['LEAVE',title]])]])
 }
 function title(){
@@ -720,6 +896,7 @@ function title(){
  eligible.forEach(o=>o.visible=false);cameraStep(0,true)
 }
 function startGame(){
+ show('clubToast',false);
  scores=[0,0];stats=[0,1].map(()=>({td:0,pass:0,rush:0,ints:0,first:0,attempts:0,catches:0,drops:0,lastDropAttempt:0,sacks:0,tackles:0,fumbles:0}));
  quarter=1;clock=QTIME;aud=2;tryForTwo=false;newDrive(0);ready(true);sfx('whistle')
 }
@@ -856,11 +1033,11 @@ function nextQuarter(){
  if(clock>0)return ready();
  if(quarter===4)return finish();
  if(++quarter===3){aud=2;newDrive(1)}
- clock=QTIME;hud();dialog(quarter===3?'HALFTIME':'QUARTER '+quarter,'HOME '+scores[0]+' &nbsp; - &nbsp; '+scores[1]+' AWAY<br><br>'+(pos?'AWAY':'HOME')+' BALL',[['CONTINUE',()=>ready()]])
+ clock=QTIME;hud();dialog(quarter===3?'HALFTIME':'QUARTER '+quarter,'HOME '+scores[0]+' &nbsp; - &nbsp; '+scores[1]+' AWAY<br><br>'+(pos?'AWAY':TEAM[0].name)+' BALL',[['CONTINUE',()=>ready()]])
 }
 function finish(){
  phase='final';show('hud',false);
- let rows=[['TEAM','HOME','AWAY'],['POINTS',...scores],...Object.entries({td:'TOUCHDOWNS',pass:'PASS YDS',rush:'RUSH YDS',first:'1ST DOWNS',ints:'PICKS MADE',sacks:'SACKS',tackles:'TACKLES'}).map(([k,l])=>[l,stats[0][k],stats[1][k]]),['PASSES',...stats.map(t=>t.catches+'/'+t.attempts)]];
+ let rows=[['TEAM',TEAM[0].city,'AWAY'],['POINTS',...scores],...Object.entries({td:'TOUCHDOWNS',pass:'PASS YDS',rush:'RUSH YDS',first:'1ST DOWNS',ints:'PICKS MADE',sacks:'SACKS',tackles:'TACKLES'}).map(([k,l])=>[l,stats[0][k],stats[1][k]]),['PASSES',...stats.map(t=>t.catches+'/'+t.attempts)]];
  dialog(scores[0]===scores[1]?'TIE GAME':scores[0]>scores[1]?'YOU WIN!':'AWAY WINS','<table class="results">'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>',[['REMATCH',startGame],['HOME',title]])
 }
 function notice(text,sub=''){
@@ -2393,6 +2570,7 @@ function release(e){
 surface.onpointerdown=touchDown;surface.onpointermove=touchMove;
 addEventListener('pointerup',release);addEventListener('pointercancel',release);
 addEventListener('keydown',e=>{
+ if(phase==='locker')return;
  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
  unlock();
  if(paused){if(e.code==='Escape'&&$('caption').textContent==='TIME OUT')$('choices').firstChild.click();return}
@@ -2553,7 +2731,10 @@ function markers(){
 const eye=V(),look=V();
 function cameraStep(dt,hard=false){
  let fov,offset=0,rate=6.3;
- if(phase==='title'){
+ if(phase==='locker'){
+  fov=37;offset=.568;camYaw=0;
+  look.set(0,1.27,23);eye.set(0,1.53,23+6.65*max(1,1.48/ratio))
+ }else if(phase==='title'){
   let r=max(1,1.65/ratio),a=elapsed*.29;
   fov=41;camYaw=0;offset=-.414;
   look.set(.05,1.32,23);
@@ -2595,6 +2776,241 @@ function cameraStep(dt,hard=false){
  sun.target.position.set(x,0,z);sun.position.set(x+22,31,z-16)
 }
 
+// Private team editor. Draft changes are isolated until Save.
+let draft=null,slot=0,partIndex=1,viewAngle=PI-.43,rotateTo=viewAngle,drag=null;
+let confirmAction='',toastTimer,previewSignature='';
+const paneIds=['teamPane','kitPane','playerPane'],kitParts=['Helmet','Jersey','Pants','Accent'];
+const palette=['#131a30','#424e6c','#9eaec7','#f1f4ff','#ffbe00','#ff741d','#f32140','#981c42',
+ '#144dda','#1356ed','#45bcff','#16e6cc','#00a757','#a4ee31','#9041ec','#ff51ad'];
+const colorNames=['Midnight','Slate','Silver','White','Gold','Orange','Red','Burgundy','Cobalt','Blue','Sky','Aqua','Green','Lime','Purple','Pink'];
+const club=()=>draft.clubs[draft.active];
+const press=(el,on)=>el.setAttribute('aria-pressed',String(on));
+const siblings=(id,k)=>[...$(id).children].forEach((el,j)=>press(el,j===k));
+function markIcon(i,color){
+ const points=marks[i][1].map(p=>p.join(',')).join(' ');
+ return '<svg viewBox="-54 -54 108 108" aria-hidden="true"><g stroke="#071432" stroke-width="7" stroke-linejoin="round" fill="'+color+'"><polygon points="'+points+'"/>'+(i===4?'<rect x="-33" y="26" width="66" height="13"/>':'')+'</g></svg>'
+}
+function menuButtons(id,labels,cb){
+ $(id).replaceChildren();
+ labels.forEach((label,i)=>{
+  let b=document.createElement('button');b.type='button';b.setAttribute('aria-label',label);b.textContent=label;
+  b.onclick=()=>cb(i);$(id).append(b)
+ })
+}
+function updateClubHUD(){
+ const isAdmin=savedClubs.active;
+ $('clubLabel').textContent=isAdmin?'ADMIN':activeClub.tag;
+ $('homeCode').textContent=activeClub.tag;
+ $('homeTeam').style.background=TEAM[0].ink;
+ $('homeTeam').style.color=inkFor(TEAM[0].ink);
+ $('homeTeam').style.textShadow=inkFor(TEAM[0].ink)==='#ffffff'?'0 .14em #041138':'none';
+ $('homeTeam').style.boxShadow='inset 0 -4px '+activeClub.colors[3];
+ $('awayTeam').style.background=TEAM[1].alternate?'white':'';
+ $('awayTeam').style.color=TEAM[1].alternate?'#aa133b':'';
+ $('awayTeam').style.textShadow=TEAM[1].alternate?'none':'';
+}
+function paintPlayer(a,name,num,ink){
+ const tex=a.jersey.material.map,signature=[name,num,ink].join('/');
+ if(a.printed===signature)return;
+ a.printed=signature;a.num=num;
+ printNumber(tex.image.getContext('2d'),num,name,ink);
+ tex.needsUpdate=true
+}
+function swapKit(s){
+ const old=kits[s];
+ for(const piece of [old.head,old.trunk,old.upper,old.thigh,old.shin,...old.lower]){
+  scene.remove(piece);pool.splice(pool.indexOf(piece),1);
+  piece.geometry.dispose();piece.dispose?.()
+ }
+ kits[s]=uniforms(s);
+ for(const player of teams[s]){
+  const arm=kits[s].lower[player.skin];player.slot=arm.count;arm.count+=2
+ }
+}
+function applyKit(a,admin){
+ const prevAway=TEAM[1].alternate;
+ setLook(a);
+ const signature=[...a.colors,a.style,a.badge].join('/');
+ if(signature!==previewSignature){swapKit(0);previewSignature=signature}
+ if(prevAway!==TEAM[1].alternate){
+  swapKit(1);
+  for(const p of teams[1])paintPlayer(p,baseNames[p.i],p.num,TEAM[1].alternate?'#af1531':'#ffffff')
+ }
+ for(const p of teams[0]){
+  p.star=admin?5:baseStars[p.i];
+  paintPlayer(p,a.names[p.i],a.numbers[p.i],inkFor(a.colors[1]))
+ }
+}
+function repaintField(){
+ for(const [tex,paint] of kitGraphics){
+  const c=tex.image.getContext('2d');
+  c.setTransform(1,0,0,1,0,0);paint(c,tex.image.width,tex.image.height);tex.needsUpdate=true
+ }
+}
+function tabTo(k){
+ siblings('studioTabs',k);paneIds.forEach((id,i)=>show(id,k===i));hint()
+}
+function hint(msg){
+ $('saveHint').textContent=msg||(!$('playerPane').hidden?'Choose a player to edit':!$('kitPane').hidden?'Tap a part, then a color':draft.active?'All players have five stars':'Saves on this device')
+}
+function poseClub(dt){
+ viewAngle=lerp(viewAngle,rotateTo,mix(14,dt));
+ for(const p of agents){
+  const selected=p===our()[slot];p.x=selected?0:75+p.i*2;p.p=27;p.angle=selected?viewAngle:0
+ }
+}
+function updateSummary(){
+ const a=club();
+ $('clubName').textContent=a.name;
+ $('clubType').textContent=draft.active?'ADMIN TEAM':'HOME TEAM';
+ $('crest').innerHTML=markIcon(a.badge,a.colors[3]);
+ $('playerLine').textContent='#'+a.numbers[slot]+' '+a.names[slot];
+ const defRole=slot>=7?(slot>=9?'L':'R')+defense[slot]:defense[slot];
+ $('playerMeta').innerHTML=attack[slot]+' / '+defRole+'<span>'+stars(draft.active?5:baseStars[slot])+'</span>';
+ $('roleHint').textContent=attack[slot]+' / '+defRole;
+ [...$('lineup').children].forEach((b,i)=>b.innerHTML=attack[i]+'<small>#'+a.numbers[i]+'</small>');
+ siblings('lineup',slot);
+ applyKit(a,draft.active)
+}
+function refresh(){
+ const a=club();
+ $('teamInput').value=a.name;$('tagInput').value=a.tag;
+ $('playerInput').value=a.names[slot];$('numInput').value=a.numbers[slot];
+ press($('standard'),!draft.active);press($('admin'),!!draft.active);
+ $('lockMark').innerHTML=draft.unlocked?markIcon(4,'#ffdf4b'):'+';
+ $('admin').setAttribute('aria-label',draft.unlocked?'Admin team':'Unlock Admin team');
+ [...$('badgeRow').children].forEach((b,i)=>b.innerHTML=markIcon(i,a.colors[3]));
+ [...$('parts').children].forEach((b,i)=>b.innerHTML=kitParts[i]+'<i style="background:'+a.colors[i]+'"></i>');
+ const options=[...palette];
+ if(!options.includes(a.colors[partIndex]))options[4]=a.colors[partIndex];
+ [...$('swatches').children].forEach((b,i)=>{
+  const col=options[i],selected=col===a.colors[partIndex];
+  b.style.background=col;b.style.color=inkFor(col);b.dataset.color=col;
+  b.innerHTML=selected?'<svg viewBox="0 0 24 24"><path d="M1 12L5 8L10 13L19 3L23 7L10 21Z"/></svg>':'';
+  press(b,selected)
+ });
+ siblings('parts',partIndex);siblings('styles',a.style);siblings('badgeRow',a.badge);
+ updateSummary();hint()
+}
+function pickPlayer(i){
+ slot=(i+11)%11;refresh()
+}
+function chooseClub(i){
+ draft.active=i;slot=0;refresh()
+}
+function openLocker(){
+ if(phase!=='title'||paused)return;
+ clearControls();show('clubToast',false);show('title',false);
+ draft=copyClub(savedClubs);slot=0;partIndex=1;
+ viewAngle=rotateTo=PI-.43;phase='locker';carrier=null;football.visible=false;
+ show('locker',true);tabTo(0);refresh();poseClub(0);cameraStep(0,true)
+}
+function closeLocker(save){
+ let toast='';
+ if(save){
+  const old=activeClub;
+  savedClubs=draft;activeClub=savedClubs.clubs[savedClubs.active];
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(savedClubs));toast='TEAM SAVED'}
+  catch{toast='SESSION ONLY • STORAGE UNAVAILABLE'}
+  if(old.name!==activeClub.name||old.badge!==activeClub.badge||old.colors[1]!==activeClub.colors[1]||old.colors[3]!==activeClub.colors[3])repaintField()
+ }
+ draft=null;drag=null;show('locker',false);
+ applyKit(activeClub,savedClubs.active);updateClubHUD();title();
+ if(toast){
+  clearTimeout(toastTimer);$('clubToast').textContent=toast;show('clubToast',true);
+  toastTimer=setTimeout(()=>show('clubToast',false),1800)
+ }
+}
+function cover(action){
+ confirmAction=action;
+ $('modelView').inert=$('studio').inert=!!action;
+ show('clubCover',!!action);
+ if(!action){$('adminCode').blur();return}
+ const unlockTeam=action==='unlock',reset=action==='reset';
+ $('clubPrompt').textContent=unlockTeam?'ADMIN TEAM':reset?'RESET TEAM?':'DISCARD EDITS?';
+ $('clubMsg').textContent=unlockTeam?'Enter the four-digit code to unlock a full team of five-star players.':reset?'Restore this team’s original name, uniforms and players?':'Leave without saving your changes?';
+ $('yesClub').textContent=unlockTeam?'Unlock':reset?'Reset':'Discard';
+ $('clubWarning').textContent='';$('adminCode').value='';show('adminCode',unlockTeam);
+ if(unlockTeam)$('adminCode').focus()
+}
+function acceptAction(){
+ if(confirmAction==='unlock'){
+  if($('adminCode').value!=='1748'){
+   $('clubWarning').textContent='INCORRECT CODE';
+   $('adminCode').value='';$('adminCode').focus();return
+  }
+  draft.unlocked=true;cover('');chooseClub(1);hint('Unlocked! Save to keep this team.')
+ }else if(confirmAction==='reset'){
+  draft.clubs[draft.active]=freshClub(draft.active);cover('');pickPlayer(0)
+ }else if(confirmAction==='discard'){cover('');closeLocker(false)}
+}
+// Some mobile browsers leave a text field focused when a button is tapped.
+// Finish any pending jersey-number swap before changing the selected player.
+function finishEdit(){
+ const focus=document.activeElement;
+ if(focus?.tagName==='INPUT'&&$('studio').contains(focus))focus.blur()
+}
+$('locker').addEventListener('click',e=>{if(e.target.closest('button'))finishEdit()},true);
+function dismiss(){
+ finishEdit();
+ if(confirmAction)return cover('');
+ if(JSON.stringify(savedClubs)!==JSON.stringify(draft))cover('discard');else closeLocker(false)
+}
+$('customize').onclick=openLocker;
+$('closeStudio').onclick=dismiss;
+$('applyClub').onclick=()=>closeLocker(true);
+$('undoKit').onclick=()=>cover('reset');
+$('cancelClub').onclick=()=>cover('');
+$('yesClub').onclick=acceptAction;
+$('admin').onclick=()=>draft.unlocked?chooseClub(1):cover('unlock');
+$('standard').onclick=()=>chooseClub(0);
+[...$('studioTabs').children].forEach((b,i)=>b.onclick=()=>tabTo(i));
+menuButtons('badgeRow',marks.map(v=>v[0]),i=>{club().badge=i;refresh()});
+menuButtons('parts',kitParts,i=>{partIndex=i;refresh()});
+menuButtons('swatches',colorNames,i=>{club().colors[partIndex]=$('swatches').children[i].dataset.color;refresh()});
+menuButtons('styles',['Classic','Twin','Solid'],i=>{club().style=i;refresh()});
+for(const b of $('styles').children)b.innerHTML='<i></i>'+b.textContent;
+menuButtons('lineup',attack,pickPlayer);
+$('prevAthlete').onclick=()=>pickPlayer(slot-1);
+$('nextAthlete').onclick=()=>pickPlayer(slot+1);
+$('turn').onclick=()=>rotateTo+=PI;
+$('spin').onpointerdown=e=>{
+ if(e.target.closest('button'))return;
+ $('spin').setPointerCapture(e.pointerId);drag={x:e.clientX,a:rotateTo,id:e.pointerId}
+};
+$('spin').onpointermove=e=>{
+ if(drag?.id===e.pointerId)rotateTo=drag.a+(e.clientX-drag.x)*TAU/(w*.4)
+};
+$('spin').onlostpointercapture=()=>drag=null;
+function textEdit(id,read,write){
+ const input=$(id);
+ input.oninput=()=>{
+  const value=cleanLabel(input.value,input.maxLength);
+  if(value){write(value);updateSummary()}
+ };
+ input.onblur=()=>{if(draft)input.value=read()}
+}
+textEdit('teamInput',()=>club().name,v=>{club().name=v});
+textEdit('tagInput',()=>club().tag,v=>{club().tag=v.replace(/[^A-Z0-9]/g,'')||club().tag});
+textEdit('playerInput',()=>club().names[slot],v=>{club().names[slot]=v});
+$('numInput').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'')};
+$('numInput').onblur=e=>{
+ if(!draft)return;
+ const n=club().numbers,old=n[slot],val=e.target.value===''?old:Number(e.target.value);
+ if(!Number.isInteger(val)||val<0||val>99){e.target.value=old;return}
+ const other=n.indexOf(val);
+ if(other!==-1&&other!==slot){n[other]=old;hint('Numbers swapped with '+attack[other])}
+ n[slot]=val;e.target.value=val;updateSummary()
+};
+addEventListener('keydown',e=>{
+ if(phase!=='locker'||e.repeat)return;
+ if(e.key==='Escape'){e.preventDefault();dismiss()}
+ if(e.key==='Enter'&&e.target.tagName==='INPUT'){
+  e.preventDefault();if(confirmAction)acceptAction();else e.target.blur()
+ }
+});
+updateClubHUD();
+
 // MainLoop
 let last=performance.now(),slowFrames=0;
 function frame(now){
@@ -2614,6 +3030,7 @@ function frame(now){
   }
   deadTime-=dt;if(deadTime<=0){show('notice',false);afterPlay()}
  }
+ if(phase==='locker')poseClub(dt);
  cameraStep(dt);syncPlayers();markers();confetti(dt);renderer.render(scene,camera)
 }
 function loop(){
