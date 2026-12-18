@@ -188,9 +188,71 @@ h1{font:1.8em/1.33 Pixel;color:var(--gold);text-shadow:0 .13em #041531;margin:0 
 .confirmRow button{height:4.6em}
 #clubToast{position:absolute;right:var(--right);bottom:var(--bt);padding:1.2em;background:#061635ef;color:var(--gold);border-radius:.6em}
 @media(max-width:680px),(max-height:345px){#studio{padding:0 1.1em}#locker{font-size:clamp(6px,1.32vw,8px)}#studioTabs button,#parts button,#styles button{font-size:.83em}#swatches{gap:.6em}#person{grid-template-columns:3.7em 1fr 3.7em}#playerLine{font-size:1em}#crest svg{width:4.3em;height:4.3em}#saveHint{font-size:1.27em}#mark{width:82%}}
+#openBoard{height:clamp(40px,8.7vh,84px);padding:0 1.14em .24em;letter-spacing:-.04em;background:linear-gradient(#203e7d 50%,#0d285b 50%);box-shadow:inset 0 0 0 2px #9cceff,0 .23em #091637}
+#openBoard svg,#league header>svg{color:var(--gold);filter:drop-shadow(0 .14em #9a4a10)}
+#openBoard svg{width:2.1em;height:2.1em}
+#league{box-sizing:border-box;position:fixed;inset:0;background:#092257;color:#fff;padding:0;border:.34em solid #041230;border-radius:1.25em;box-shadow:inset 0 0 0 .24em #83caff,0 .65em #031335,0 1.8em 5em #00143f99;margin:auto;width:min(94vw,66em);max-width:96vw;max-height:93dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+#league::backdrop{background:rgba(1,13,46,.79)}
+#league header{padding:1em 1.45em;margin:.25em .25em 0;display:flex;align-items:center;gap:1em;background:linear-gradient(0deg,#113887,#205ac0);border-radius:.78em .78em 0 0;border-bottom:.22em solid #03183f}
+#league header>svg{width:3.5em;height:3.5em}
+#league h2{font-size:1.7em;color:#fff;font-weight:400;letter-spacing:-.045em;line-height:1.45;text-shadow:0 .16em #052467;margin:0}
+#league button{border-width:2px;min-height:36px}
+#league #exitBoard,#reloadRanks,#rollNick{width:4.1em;aspect-ratio:1;min-width:36px;box-shadow:inset 0 0 0 1.5px #619fea,0 .23em #051332;background:#112f65;border-radius:.5em}
+#league #exitBoard{margin-left:auto;width:3.55em}
+#league #exitBoard svg{width:1.5em;height:1.5em}
+#league #checkIn{padding:2.35em 3em 2.75em;text-align:left}
+#checkIn label{font-size:1.11em;display:flex;align-items:center;justify-content:space-between;line-height:2.15}
+#divisionBadge{font-size:.78em;color:#b9ebff;letter-spacing:.02em}
+.nickInput,.actionRow,#divisions{display:flex;gap:.96em}
+.nickInput{margin:.45em 0 1.35em;height:5.1em;min-height:44px}
+#league #nick{box-sizing:border-box;font:clamp(16px,1.68em,38px)/1.5 Pixel,monospace;background:#041534;border:2px solid #518ff0;box-shadow:inset 0 .23em #020e24;flex:1;min-width:0;outline:0;color:#fff;text-transform:uppercase;border-radius:.4em;user-select:text;-webkit-user-select:text;touch-action:manipulation;padding:.15em .82em 0;caret-color:var(--gold)}
+#nick::placeholder{color:#7e96c1}
+#league #nick:focus{border-color:#84ffff}
+#league #nick[aria-invalid=true]{border-color:#ff997c}
+#league #rollNick{width:auto;max-height:100%}
+#rollNick svg{color:#ffda3e;width:60%;height:60%}
+#nickRule,#nickAlert,#standings footer,.emptyRank{font:600 clamp(14px,1.45em,28px)/1.36 system-ui,sans-serif;color:#cee4ff}
+#nickAlert{color:#ffdf69;margin-top:.46em;min-height:1.5em}
+#nickAlert.error{color:#ffb197}
+.actionRow{margin-top:1.55em}
+#league .actionRow button{height:4em;min-height:41px;padding:.08em 1.2em .3em}
+#league #kickoff{flex:1;font-size:1.22em;height:auto}
+#standings{padding:1.15em 2em 1.5em}
+#divisions{margin-bottom:1.3em}
+#divisions button:not(#reloadRanks){flex:1;background:#132f6d;color:#b4cafa;box-shadow:inset 0 0 0 1px #3e65a8,0 .22em #03132e}
+#divisions button[aria-pressed=true]:not(#reloadRanks){color:white;background:#2464f2;box-shadow:inset 0 0 0 2px #96faff,0 .22em #03132e}
+#reloadRanks svg{width:2em;height:2em}
+.rankLine{display:grid;grid-template-columns:11% 41% 31% 17%;width:100%;align-items:center;min-height:4.05em;text-align:center;color:#edf6ff;letter-spacing:-.055em}
+.rankLine span:nth-child(2){text-align:left}
+.columns{min-height:2.8em;color:#94ceff;font-size:.94em;background:#06183f;border-radius:.45em .45em 0 0}
+#leaders,#leaders *{touch-action:pan-y}
+#leaders{overflow:auto;max-height:40vh;max-height:39dvh;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#609aff #081c4c}
+#leaders .rankLine:nth-child(even){background:#113375}
+#leaders .rankLine:nth-child(1) span:first-child{color:#ffdf4d}
+#leaders .rankLine:nth-child(2) span:first-child{color:#d5e7ff}
+#leaders .rankLine:nth-child(3) span:first-child{color:#ffb788}
+#leaders .rankLine.mine{background:#165591;color:#7cffff;box-shadow:inset .35em 0 #56fffa}
+#myRank{border-top:2px solid #3b66aa;padding-top:1em;color:#ffda36;line-height:1.6}
+#standings footer{margin-top:.65em;font-weight:500}
+.emptyRank{margin:2.38em auto;max-width:32em;padding:0 1em}
+#finalRank{font-size:.9em;line-height:1.75;color:#ffdf69;margin-top:.55em}
+#modal:has(#finalRank) .box{width:min(94vw,130vh);padding:2.6vh 2.6vw}
+#modal:has(#finalRank) #choices{margin-top:1.4vh;gap:.72em}
+#modal:has(#finalRank) #choices button{padding:.25em .93em .42em}
+@media(max-height:380px){
+ #league header{padding:.6em 1.3em}
+ #league #checkIn{padding:1.4em 2.3em 1.85em}
+ #standings{padding:.75em 1.6em 1em}
+ #divisions{margin-bottom:.82em}
+ #leaders{max-height:34dvh}
+ #standings footer{font-size:13px}
+}
+@media(max-height:275px){#league header{display:none}#nickRule{font-size:13px}#checkIn label{display:none}.actionRow{margin-top:.6em}}
+@media(max-aspect-ratio:5/4){#openBoard{font-size:.92em;padding-inline:.63em}}
 
 </style></head><body>
 <svg style="position:absolute;width:0;height:0"><defs>
+<symbol id="cup" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 1h14v2h4v7h-2v2h-4v2h-2v2h-2v3h5v2h2v2H4v-2h2v-2h5v-3H9v-2H7v-2H3v-2H1V3h4zm0 4H3v4h3zM19 5h2v4h-3z"/><path fill="#fff9a3" d="M7 3h2v7H7z"/></symbol>
 <path id="playIcon" d="M4 2h4v2h3v2h3v2h3v2h4v4h-4v2h-3v2h-3v2H8v2H4z"/>
 <path id="star" d="M10 1h4v4h2v3h7v4h-3v3h-3v3h2v5h-4v-3H9v3H5v-5h2v-3H4v-3H1V8h7V5h2Z"/>
 <path id="audioIcon" d="M1 8h4V6h3V4h3V2h2v20h-2v-2H8v-2H5v-2H1zM16 8h2v8h-2zM19 5h2v3h2v8h-2v3h-2z"/>
@@ -228,7 +290,7 @@ h1{font:1.8em/1.33 Pixel;color:var(--gold);text-shadow:0 .13em #041531;margin:0 
   <button id="customize"><svg viewBox="0 0 24 24"><path d="M7 2H4v2H2v2H0v6h5v10h14V12h5V6h-2V4h-2V2h-4v2h-2v2h-4V4H8V2z"/><path fill="#1749ac" d="M9 9h6v3h-1v2h-1v4h-3v-5h2v-2H9z"/></svg>MY TEAM <span id="clubLabel"></span></button>
   <div id="credit">MADE BY <b>SAM</b></div>
  </div>
- <div id="options"><button class="square" id="sound" aria-label="Toggle sound"><svg viewBox="0 0 24 24"><use id="soundUse" href="#audioIcon"/></svg></button><button class="square" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><use href="#expand"/></svg></button></div>
+ <div id="options"><button id="openBoard"><svg viewBox="0 0 24 24"><use href="#cup"/></svg>LEADERBOARD</button><button class="square" id="sound" aria-label="Toggle sound"><svg viewBox="0 0 24 24"><use id="soundUse" href="#audioIcon"/></svg></button><button class="square" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><use href="#expand"/></svg></button></div>
 </div>
 <div class="layer" id="hud" hidden>
  <div id="scoreboard"><div class="team ball" id="homeTeam"><i></i><span id="homeCode">HOME</span> <b id="homeScore">0</b></div><div class="team away" id="awayTeam"><i></i>AWAY <b id="awayScore">0</b></div><span id="quarter"></span><span id="time"></span><span id="yards"></span><span id="spot"></span><span id="calls"></span><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg></button></div>
@@ -287,6 +349,25 @@ h1{font:1.8em/1.33 Pixel;color:var(--gold);text-shadow:0 .13em #041531;margin:0 
  </div></div>
 </div>
 <div id="clubToast" hidden role="status"></div>
+
+<dialog id="league" aria-labelledby="leagueHeading">
+ <header><svg viewBox="0 0 24 24"><use href="#cup"/></svg><h2 id="leagueHeading">LEADERBOARD</h2><button type="button" id="exitBoard" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M3 3l14 14M3 17L17 3" stroke="currentColor" stroke-width="4"/></svg></button></header>
+ <form id="checkIn" autocomplete="off" novalidate hidden>
+  <label for="nick">PLAYER NICKNAME <span id="divisionBadge"></span></label>
+  <div class="nickInput"><input type="text" id="nick" minlength="3" maxlength="12" required placeholder="NICKNAME" spellcheck="false" autocapitalize="characters" enterkeyhint="go" aria-describedby="nickRule nickAlert" autocomplete="off">
+   <button type="button" id="rollNick" aria-label="Suggest a nickname" title="Suggest a nickname"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4"/><g fill="#143269"><circle cx="7" cy="7" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></g></svg></button></div>
+  <div id="nickRule">Keep your real name private. Your nickname and scores are public. Use this browser to keep your nickname.</div>
+  <div id="nickAlert" role="status"></div>
+  <div class="actionRow"><button type="button" id="cancelName">BACK</button><button id="practice" type="button" hidden>OFFLINE</button><button type="submit" id="kickoff" class="gold"><svg viewBox="0 0 24 24"><use href="#playIcon"/></svg><span>START GAME</span></button></div>
+ </form>
+ <div id="standings" hidden>
+  <div id="divisions"><button id="regularRanks">STANDARD</button><button id="adminRanks">ADMIN</button><button id="reloadRanks" aria-label="Refresh rankings"><svg viewBox="0 0 24 24"><path d="M19 10A7.5 7.5 0 1 0 19 15" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M12 11H21V2Z"/></svg></button></div>
+  <div class="rankLine columns"><span>#</span><span>PLAYER</span><span>BEST GAME</span><span>WINS</span></div>
+  <div id="leaders" tabindex="0" aria-live="polite"></div>
+  <div id="myRank" hidden></div>
+  <footer>Highest score in a finished game wins. Fewer points allowed breaks a tie.</footer>
+ </div>
+</dialog>
 
 <div class="layer" id="modal" hidden><section class="box"><h1 id="caption"></h1><div id="copy"></div><div id="choices"></div></section></div>
 <div class="layer" id="rotate"><div><svg viewBox="0 0 24 24" fill="none"><path d="M2 8H22V20H2Z M17 8V20M6 5V2H15L18 5M15 5H18V2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>ROTATE DEVICE<br>TO LANDSCAPE</div></div>
@@ -888,6 +969,7 @@ function pauseGame(){
  [['RESUME',()=>{}],['HELP',()=>help(pauseGame)],['SOUND '+(muted?'OFF':'ON'),()=>{toggleSound();pauseGame()}],['EXIT',()=>dialog('LEAVE GAME?','Your current game will end.',[['STAY',()=>{}],['LEAVE',title]])]])
 }
 function title(){
+ activeRun=null;
  phase='title';pos=snapTeam=0;line=32;goal=42;call=2;coverage=8;returning=tryForTwo=false;
  paper.visible=false;flight=null;shake=0;show('title',true);show('hud',false);
  formation();carrier=user=our()[0];user.x=0;user.p=27;user.angle=-.42;
@@ -895,7 +977,7 @@ function title(){
  blue.visible=yellow.visible=routes.visible=halo.visible=glare.visible=false;
  eligible.forEach(o=>o.visible=false);cameraStep(0,true)
 }
-function startGame(){
+function launchMatch(){
  show('clubToast',false);
  scores=[0,0];stats=[0,1].map(()=>({td:0,pass:0,rush:0,ints:0,first:0,attempts:0,catches:0,drops:0,lastDropAttempt:0,sacks:0,tackles:0,fumbles:0}));
  quarter=1;clock=QTIME;aud=2;tryForTwo=false;newDrive(0);ready(true);sfx('whistle')
@@ -1020,6 +1102,7 @@ function select(a,transfer=false){
 let snapRole=0;
 function snap(){
  if(phase!=='ready'||paused)return;
+ if(activeRun)activeRun.plays++;
  snapRole=user.i;
  clearControls(true);last=performance.now();phase='live';liveTime=0;completed=false;tagDelay=0;
  // Only remember actual pressure on the previous two CPU pass plays this drive.
@@ -1032,13 +1115,17 @@ function snap(){
 function nextQuarter(){
  if(clock>0)return ready();
  if(quarter===4)return finish();
+ submitPeriod();
  if(++quarter===3){aud=2;newDrive(1)}
  clock=QTIME;hud();dialog(quarter===3?'HALFTIME':'QUARTER '+quarter,'HOME '+scores[0]+' &nbsp; - &nbsp; '+scores[1]+' AWAY<br><br>'+(pos?'AWAY':TEAM[0].name)+' BALL',[['CONTINUE',()=>ready()]])
 }
 function finish(){
- phase='final';show('hud',false);
+ if(phase==='final')return;
+ phase='final';show('hud',false);submitPeriod();showFinal()
+}
+function showFinal(){
  let rows=[['TEAM',TEAM[0].city,'AWAY'],['POINTS',...scores],...Object.entries({td:'TOUCHDOWNS',pass:'PASS YDS',rush:'RUSH YDS',first:'1ST DOWNS',ints:'PICKS MADE',sacks:'SACKS',tackles:'TACKLES'}).map(([k,l])=>[l,stats[0][k],stats[1][k]]),['PASSES',...stats.map(t=>t.catches+'/'+t.attempts)]];
- dialog(scores[0]===scores[1]?'TIE GAME':scores[0]>scores[1]?'YOU WIN!':'AWAY WINS','<table class="results">'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>',[['REMATCH',startGame],['HOME',title]])
+ dialog(scores[0]===scores[1]?'TIE GAME':scores[0]>scores[1]?'YOU WIN!':'AWAY WINS','<table class="results">'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table><div id="finalRank" role="status"></div>',[['REMATCH',startGame],['LEADERS',showBoard],['HOME',title]]);updateFinishLabel()
 }
 function notice(text,sub=''){
  $('notice').classList.toggle('withResult',!!pop&&elapsed-pop.start<1.35);
@@ -2570,7 +2657,7 @@ function release(e){
 surface.onpointerdown=touchDown;surface.onpointermove=touchMove;
 addEventListener('pointerup',release);addEventListener('pointercancel',release);
 addEventListener('keydown',e=>{
- if(phase==='locker')return;
+ if($('league').open||phase==='locker')return;
  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
  unlock();
  if(paused){if(e.code==='Escape'&&$('caption').textContent==='TIME OUT')$('choices').firstChild.click();return}
@@ -3010,6 +3097,209 @@ addEventListener('keydown',e=>{
  }
 });
 updateClubHUD();
+
+// Standard Blitz Drive alone uses the score service. Never send roster or team names.
+const leagueApi='https://blitz-drive-scores.politesunbird7.chatgpt.site/api/';
+const leagueDialog=$('league'),nickField=$('nick'),playerPrefix='blitzDrive.rank.1.',pendingPrefix=playerPrefix+'pending.';
+let activeRun=null,screenId=0,shownDivision=0,boardQuery=0,offlineOffered=false;
+const rankMemory=new Map();
+function readRank(k){
+ try{return localStorage.getItem(playerPrefix+k)||rankMemory.get(k)||''}catch{return rankMemory.get(k)||''}
+}
+function saveRank(k,value){
+ rankMemory.set(k,value);
+ try{localStorage.setItem(playerPrefix+k,value);return true}catch{return false}
+}
+const makeKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');
+const validNick=s=>/^[A-Z][A-Z0-9_]{2,11}$/.test(s)&&!/[0-9]{5}/.test(s);
+const nickname=()=>nickField.value.trim().toUpperCase();
+const lastNick=()=>validNick(readRank('last'))?readRank('last'):'';
+const nameHint='3–12 letters, numbers or underscores. Start with a letter.';
+async function leagueCall(path,body){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8500);
+ try{
+  const opts={credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal};
+  if(body){opts.method='POST';opts.body=JSON.stringify(body)}
+  const r=await fetch(leagueApi+path,opts),reply=await r.json();
+  if(!r.ok){const e=new Error(reply.error||'network');e.permanent=[400,409,410].includes(r.status);throw e}
+  return reply
+ }finally{clearTimeout(timeout)}
+}
+function closeRanks(){
+ screenId++;boardQuery++;nickField.blur();leagueDialog.close();paused=false;clearControls();last=performance.now();
+ if(phase==='final')showFinal()
+}
+function openRanks(entry){
+ screenId++;clearControls();paused=true;
+ show('checkIn',entry);show('standings',!entry);$('leagueHeading').textContent=entry?'GAME DAY':'LEADERBOARD';
+ leagueDialog.showModal();leagueDialog.scrollTop=0
+}
+$('exitBoard').onclick=$('cancelName').onclick=closeRanks;
+leagueDialog.addEventListener('cancel',e=>{e.preventDefault();closeRanks()});
+leagueDialog.addEventListener('keydown',e=>{e.stopPropagation()});
+function alertName(message,isError=false){
+ $('nickAlert').textContent=message;$('nickAlert').classList.toggle('error',isError);
+ nickField.setAttribute('aria-invalid',String(isError))
+}
+function busyName(on){
+ $('kickoff').disabled=nickField.readOnly=$('rollNick').disabled=on;
+ $('kickoff').querySelector('span').textContent=on?'CHECKING…':offlineOffered?'RETRY':'START GAME';
+ show('practice',!on&&offlineOffered)
+}
+function normalHint(){
+ offlineOffered=false;busyName(false);
+ alertName(lastNick()&&nickname()===lastNick()?'Playing again on this browser. Change the name to switch players.':nameHint)
+}
+function startGame(){
+ if(leagueDialog.open||!['title','final'].includes(phase))return;
+ nickField.value=lastNick();normalHint();
+ $('divisionBadge').textContent=savedClubs.active?'ADMIN':'STANDARD';
+ openRanks(true);
+ if(!matchMedia('(pointer:coarse)').matches){nickField.focus();nickField.select()}
+}
+nickField.oninput=normalHint;
+$('rollNick').onclick=()=>{
+ nickField.value=pick(['JET','BOLT','RUSH','SKY','ACE','TURBO','ICE','RED','STAR','BLUE'])+pick(['FOX','HAWK','RAY','WOLF','LION','DASH','BEAR','CAT'])+floor(10+random()*90);
+ normalHint()
+};
+function kickOff(run){
+ activeRun=run;screenId++;leagueDialog.close();nickField.blur();paused=false;
+ clearControls();last=performance.now();launchMatch()
+}
+function validateNickname(){
+ const name=nickname();
+ if(!validNick(name)){alertName(/\d{5}/.test(name)?'Use fewer than five digits in a row.':nameHint,true);nickField.focus();return ''}
+ return name
+}
+$('checkIn').onsubmit=async e=>{
+ e.preventDefault();if(nickField.readOnly)return;
+ const tag=validateNickname();if(!tag)return;
+ nickField.blur();nickField.value=tag;
+ const ticket=screenId,division=savedClubs.active;
+ offlineOffered=false;busyName(true);alertName('Checking nickname…');
+ const key=readRank('key.'+tag)||makeKey(),id=makeKey();
+ // Keep the same proof even if the first response is lost after registration.
+ if(!saveRank('key.'+tag,key)){
+  offlineOffered=true;busyName(false);
+  alertName('Enable browser storage to keep your name, or play offline.');return
+ }
+ try{
+  const result=await leagueCall('start',{id,division,key,tag});
+  if(screenId!==ticket)return;
+  if(!result.started)throw Error('network');
+  saveRank('last',tag);
+  kickOff({id,tag,division,plays:0,periods:[],created:Date.now(),status:'playing'})
+ }catch(err){
+  if(screenId!==ticket)return;
+  offlineOffered=!err.permanent;busyName(false);
+  if(err.message==='taken')alertName('Name taken. Use another nickname or the browser that claimed it.',true);
+  else if(err.permanent)alertName('Choose a different nickname or try the dice.',true);
+  else alertName('Scores unavailable. Retry or play offline without ranking.')
+ }
+};
+$('practice').onclick=()=>{
+ if(!offlineOffered)return;
+ const tag=validateNickname();if(tag)kickOff({tag,division:savedClubs.active,plays:0,status:'offline'})
+};
+// Send quarter checkpoints in order. Only a full game is queued for retry on reload.
+const sending=new Map();
+function submitPeriod(){
+ const r=activeRun;if(!r?.id||r.periods.length>=quarter)return;
+ r.periods.push({q:quarter,pts:scores[0],opp:scores[1],td:stats[0].td,plays:r.plays});
+ if(quarter===4){
+  r.status='sending';
+  if(r.failed){r.status='rejected';return}
+  saveRank('pending.'+r.id,JSON.stringify(r))
+ }
+ sendPeriods(r)
+}
+function clearPending(r){
+ rankMemory.delete('pending.'+r.id);
+ try{localStorage.removeItem(pendingPrefix+r.id)}catch{}
+}
+function sendPeriods(r){
+ if(sending.has(r.id))return sending.get(r.id);
+ const op=(async()=>{
+  try{
+   while((r.sent||0)<r.periods.length){
+    const p=r.periods[r.sent||0];
+    const reply=await leagueCall('quarter',{id:r.id,...p});
+    if(p.q===4&&!reply.saved)throw Error('network');
+    r.sent=p.q;
+    if(r.sent===4){r.status='saved';clearPending(r)}
+    else if(r.periods.length===4)saveRank('pending.'+r.id,JSON.stringify(r));
+   }
+  }catch(e){
+   if(e.permanent){r.failed=true;r.status='rejected';clearPending(r)}
+   else if(r.periods.length===4)r.status='waiting'
+  }finally{
+   sending.delete(r.id);
+   if(activeRun?.id===r.id&&phase==='final'){
+    activeRun.status=r.status;updateFinishLabel()
+   }
+  }
+ })();
+ sending.set(r.id,op);return op
+}
+function retryFinished(){
+ const list=[];
+ try{
+  for(const key of Object.keys(localStorage)){
+   if(!key.startsWith(pendingPrefix))continue;
+   const r=JSON.parse(localStorage.getItem(key));
+   if(!r||key!==pendingPrefix+r.id||r.periods?.length!==4)continue;
+   if(Date.now()-r.created>86400000){clearPending(r);continue}
+   list.push(sendPeriods(r))
+  }
+ }catch{}
+ if(activeRun?.status==='waiting'||activeRun?.status==='sending')list.push(sendPeriods(activeRun));
+ return Promise.all(list)
+}
+function updateFinishLabel(){
+ const el=$('finalRank');if(!el||!activeRun)return;
+ const s={saved:'SCORE POSTED',sending:'SAVING SCORE…',waiting:'PENDING • OPEN LEADERS TO RETRY',rejected:'SCORE NOT VERIFIED',offline:'OFFLINE GAME'};
+ el.textContent=activeRun.tag+' • '+(s[activeRun.status]||'GAME OVER')
+}
+addEventListener('online',retryFinished);
+retryFinished();
+// Nicknames and score data are rendered only as text.
+function rankMessage(s){
+ const p=document.createElement('p');p.className='emptyRank';p.textContent=s;$('leaders').replaceChildren(p)
+}
+function showBoard(){
+ if(leagueDialog.open||!['title','final'].includes(phase))return;
+ openRanks(false);loadBoard(activeRun?.division??savedClubs.active)
+}
+async function loadBoard(division){
+ shownDivision=division;const request=++boardQuery,tag=lastNick();
+ $('adminRanks').setAttribute('aria-pressed',division===1);$('regularRanks').setAttribute('aria-pressed',division===0);
+ show('myRank',false);rankMessage('Loading scores…');$('leaders').scrollTop=0;
+ try{
+  await retryFinished();
+  const {rows,you}=await leagueCall('board?division='+division+'&tag='+encodeURIComponent(tag));
+  if(request!==boardQuery)return;
+  if(!Array.isArray(rows))throw Error('network');
+  $('leaders').replaceChildren();
+  if(!rows.length)rankMessage('No scores yet. Finish four quarters to claim the first spot.');
+  for(let [i,v] of rows.entries()){
+   const row=document.createElement('div');row.className='rankLine'+(tag===v.tag?' mine':'');
+   for(const value of [i+1,v.tag,v.pts+' – '+v.opp,v.wins]){
+    const cell=document.createElement('span');cell.textContent=value;row.append(cell)
+   }
+   $('leaders').append(row)
+  }
+  if(you){
+   show('myRank',true);
+   $('myRank').textContent='#'+you.rank+'  '+you.tag+'  •  BEST '+you.pts+'–'+you.opp+'  •  '+you.wins+(you.wins===1?' WIN':' WINS')+' / '+you.games+(you.games===1?' GAME':' GAMES')
+  }
+ }catch{
+  if(request===boardQuery)rankMessage('Couldn’t load scores. Tap refresh to try again.')
+ }
+}
+$('openBoard').onclick=showBoard;
+$('regularRanks').onclick=()=>loadBoard(0);
+$('adminRanks').onclick=()=>loadBoard(1);
+$('reloadRanks').onclick=()=>loadBoard(shownDivision);
 
 // MainLoop
 let last=performance.now(),slowFrames=0;
