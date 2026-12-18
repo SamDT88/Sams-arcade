@@ -21,7 +21,7 @@ nav{gap:4px;background:#1c1a28;border-radius:15px;padding:5px}
 nav button{background:none;color:#c3bfd4}
 [aria-pressed=true],a{background:var(--lime);color:#16151d}
 [aria-pressed=true]:hover,a:hover{background:#d5ff91}
-section{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.4vw,22px)}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.4vw,22px)}
 article{display:flex;flex-direction:column;background:#201e2c;border:1px solid #383549;overflow:hidden;border-radius:22px;position:relative;transition:.2s}
 article:hover{transform:translateY(-4px);border-color:#706883}
 figure{margin:0;aspect-ratio:1.43;overflow:hidden;position:relative}
@@ -42,8 +42,8 @@ footer{margin:58px auto 0;padding:22px 0;border-top:1px solid #312e40;font-size:
 footer b{color:var(--lime)}
 [hidden]{display:none}
 article:nth-child(4) img{object-position:right center;transform:none}
-article:nth-child(5) img{transform:none}
-@media(max-width:1239px){section{grid-template-columns:repeat(3,minmax(0,1fr))}h2{font-size:26px}}
+article:nth-child(n+5) img{transform:none}
+@media(max-width:1239px){h2{font-size:26px}}
 @media(max-width:950px){section{grid-template-columns:1fr 1fr}.row{flex-wrap:wrap;gap:20px}}
 @media(max-width:760px){.row{align-items:start;flex-direction:column;margin:32px 0 20px}section{grid-template-columns:1fr;gap:24px}header{height:72px;font-size:19px}main{max-width:480px}button{padding:10px 12px}aside{padding:20px}h2{font-size:28px}footer{margin-top:32px}nav{width:100%;flex-wrap:wrap}nav button{flex:1 0 auto;font-size:14px;padding:10px 7px}}
 @media(max-width:445px){nav button{flex-basis:28%}}
@@ -63,7 +63,8 @@ const games=[
 ['midnight-rush','Midnight Rush',1,'Traffic racing','#ff82bf','Dodge traffic on neon highways and beat the clock with near misses.'],
 ['skybound','Skybound',2,'Open-world flying','#93dbff','Glide between floating islands and collect all 25 sky shards.'],
 ['flush-rush','Flush Rush',3,'Endless runner','#58edff','Surf the pipe, dodge food and follow the coins to beat your best.'],
-['blitz-drive','Blitz Drive',4,'Football','#ffcf45','Call the plays, dodge tackles and lead your team to the end zone.']
+['blitz-drive','Blitz Drive',4,'Football','#ffcf45','Call the plays, dodge tackles and lead your team to the end zone.'],
+['funky-mod','The Funky Mod',4,'Blitz Drive Remix','#ff86d7','Mix 28 mods in Blitz Drive, from moon jumps to giant helmets and disco turf.']
 ];
 function update(){
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',filter===i));
